@@ -42,18 +42,18 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <main>
 <div class="card" style="margin-top:0">
  <div class="hint">外部参考复现 · 十月Archive · 人性定律 第十一期</div>
- <div class="lead">静态分镜图，动起来了</div>
- <div class="hint">25 镜按场景切点走完 60.50 秒。不用文生视频，不用视频模型。</div>
- <div class="badges"><span class="badge on">Flash 式帧驱动</span><span class="badge on">25 镜 / 60.50s</span>
- <span class="badge">960×540 / 24fps</span><span class="badge">1452 帧离线烘焙</span><span class="badge">120 BPM 卡点</span></div>
+ <div class="lead">人物和小物件，各自动起来了</div>
+ <div class="hint">48 对象 / 81 实例按 25 镜切点走完 60.50 秒。不用文生视频，不用视频模型。</div>
+ <div class="badges"><span class="badge on">人物 / 小物件独立动</span><span class="badge on">48 对象 · 81 实例</span>
+ <span class="badge on">25 镜 / 60.50s</span><span class="badge">960×540 / 24fps</span><span class="badge">1452 帧离线烘焙</span></div>
 </div>
 
 <h2>① 动态分镜成片（开声音看）</h2>
 <div class="player"><video controls playsinline preload="metadata" poster="frames/S01.jpg">
  <source src="gongkai_dynamic_60s.mp4" type="video/mp4">浏览器不支持，可<a href="gongkai_dynamic_60s.mp4" style="color:#f0b840">下载 MP4</a>。
 </video></div>
-<div class="good" style="margin-top:12px"><b>怎么动的</b>：把你发的那张 25 镜总览按 5×5 网格裁成 25 张代表帧，当舞台位图；再挂一套 Flash 式动效层——播放头逐帧前进，关键帧插值出缩放/位移/alpha，遮罩挖洞做区域压暗与揭示，星尘粒子按相位横移，光晕随节拍呼吸，切点给 ≤6 帧短转场。装帧层（左上「人性定律◆第十一期」、右上「十月Archive」）与内嵌字幕<b>常驻不动</b>，动效层不读字幕、不新增一个字。</div>
-<div class="note" style="margin-top:10px"><b>为什么不是文生视频</b>：日历翻页、冷蓝转暖金、大字砸入、星尘浮动、窗格依次亮，本质都是「元件属性插值 + 遮罩 + 图层开关」，Flash 那类活儿。模型不擅长稳定复现逐帧版式；我们离线把 1452 帧算完再烘焙成 H.264，可复现、无随机漂移。<br>
+<div class="good" style="margin-top:12px"><b>人物和小物件现在是独立实例</b>：把 25 镜总览按 5×5 裁成代表帧当舞台位图，再从每镜抠出 <b>48 个对象 / 81 个实例</b>（沙发剪影、日历 23、飘落纸片、相机、kWh 表盘、蜡烛、串灯、三脚架、门、群像…），原区域用局部模糊修补背景，实例各自做 <code>sway / bob / drift / fall / flip / glow / orbit / reveal</code>，再贴回。人物微侧身、纸片下落旋转、日历翻页、窗格依次亮、相机轻晃——<b>不是整帧推近</b>。装帧层与内嵌字幕常驻不动，不新增一个字。</div>
+<div class="note" style="margin-top:10px"><b>为什么不是文生视频</b>：这正是 Flash 的「元件 / 实例」语义——位图无图层，按「矩形分区 + 遮罩 hole」框出对象，再逐实例做属性插值；tiles 把卡片、窗格、人群等分成 stagger 实例。模型不擅长稳定复现逐帧版式；我们离线把 1452 帧算完再烘焙成 H.264，可复现、无随机漂移。实测 S10 电表区相邻帧差是区外的 3.2 倍、S16 人物区 4.5 倍，说明动的是局部不是整帧。<br>
 <span class="hint">音轨是克制的程序化 120 BPM 节拍（只为让卡点可见），不是成品 BGM，可直接替换。原片与分镜拼版为外部参考，不入库。</span></div>
 
 <h2>② 25 镜 · 切点索引</h2>
@@ -67,6 +67,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <tr><td>关键帧 + 补间</td><td><code>ease(u)</code> 派生 scale / 位移 / alpha，无 overshoot、无弹跳</td></tr>
 <tr><td>显示列表 / 元件实例</td><td>装帧层、字幕层、动效层、星尘层、转场层互不读写</td></tr>
 <tr><td>图层 / 遮罩 hole</td><td><code>region_mask()</code> 矩形分区，dim 区外压暗、draw 区内描线</td></tr>
+<tr><td>元件 / 实例</td><td><code>render_objects()</code>：48 对象 81 实例，抠出 → heal → 独立变换 → 贴回</td></tr>
 <tr><td>矢量路径 / 描线</td><td><code>draw_region()</code> 区域描边发光，进度驱动</td></tr>
 <tr><td>ActionScript</td><td><code>画面 = f(t)</code> 脚本驱动，离线逐帧算完再 ffmpeg 烘焙</td></tr>
 <tr><td>SWF 实时重绘</td><td>1452 张 PNG → H.264；用「可复现」换掉了「可交互」</td></tr>
@@ -75,8 +76,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <h2>④ 动效原语与工程</h2>
 <div class="card">
 <div class="hint">规格：<code>references/gongkai-chengno/shot_spec.json</code> · 引擎：<code>pipeline/make_dynamic_storyboard.py</code><br>
-动效种类：<code>pushIn / slowPush / reveal / dim / draw / flow / glowPulse / colorShift / frame</code></div>
-<div class="note" style="margin-top:10px">位图无图层怎么办：按「分镜动效系统-架构设计」Q1 裁决，<b>矩形分区 + 遮罩 hole</b> 框出强调对象，不依赖分层图；局部裁剪层 ≤1.06 倍（Q3），长镜靠句内帧窗与 ≤6 帧短转场防 PPT；三级分层里只开轻/静态两档。</div>
+对象种类：<code>sway / bob / drift / fall / flip / glow / orbit / reveal</code> · 舞台动效：<code>pushIn / slowPush / reveal / dim / draw / flow / glowPulse / colorShift / frame</code></div>
+<div class="note" style="margin-top:10px">位图无图层怎么办：按「分镜动效系统-架构设计」Q1 裁决，<b>矩形分区 + 遮罩 hole</b> 框出对象；<code>heal()</code> 局部模糊补背景消除残影，<code>tiles</code> 内侧不羽化避免拼接暗缝，两阶段「先全抠出再统一贴回」保证 region 重叠不互相抹掉。局部裁剪层 ≤1.06 倍（Q3）。</div>
 <div class="good" style="margin-top:10px"><b>下一步可选</b>：把这套引擎接进主编台「素材 → 打板」，由定稿句卡自动生成 <code>emphasis.json</code>；或把宜昌期已落地的 Remotion <code>EmphasisStage</code> 提成公用层，与本引擎共用一份动效规格。</div>
 </div>
 </main>
