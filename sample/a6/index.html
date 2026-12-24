@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1026">
+<title>A6 Amber Noir · 幸福者退让原则 | Web Coding 知识大赏</title>
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--surface2:#fbfaf7;--ink:#1d2126;--ink2:#454b54;--muted:#8b9099;
+--line:#e8e4dc;--line2:#d8d2c6;--accent:#b2762b;--amber:#e8a33d;--noir:#2a1b33;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.95);backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--line);padding:12px 16px}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:600 17px/1.3 var(--serif)}.brand em{font-style:normal;color:var(--accent)}
+.back{margin-left:auto;font-size:12px;color:var(--accent);text-decoration:none;border:1px solid var(--line2);
+ border-radius:999px;padding:6px 12px;background:var(--surface)}
+main{max-width:960px;margin:0 auto;padding:18px 16px 64px}
+h2{font:600 20px/1.4 var(--serif);margin:28px 0 10px}
+h3{font:600 15px/1.5 var(--serif);margin:0 0 8px}
+.lead{font:600 25px/1.5 var(--serif);margin:6px 0}
+.hint{color:var(--muted);font-size:12px;line-height:1.7}
+.note{background:var(--surface2);border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--ink2)}
+.good{background:#f3f8f4;border:1px solid #d8e8dc;border-radius:10px;padding:12px 14px;font-size:12.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;
+ box-shadow:0 1px 3px rgba(30,25,15,.05),0 8px 28px rgba(30,25,15,.04)}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.badge{border:1px solid var(--line2);border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--ink2);background:var(--surface)}
+.badge.on{background:var(--noir);border-color:var(--noir);color:#fff}
+.player{background:var(--noir);border-radius:12px;padding:12px}
+video{display:block;width:100%;border-radius:8px;background:#000}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(max-width:600px){.shots{grid-template-columns:1fr}}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.shot img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.shot .c{padding:10px 12px;font-size:11.5px;line-height:1.7}
+.shot .c b{color:var(--accent)}
+.shot .c .t{font:600 14px var(--serif);margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11.5px}
+code{background:var(--surface2);padding:2px 5px;border-radius:4px;font-size:11.5px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32px}
+</style></head><body>
+<header><div class="hrow"><div class="brand">Web Coding 知识大赏 <em>· A6 样片</em></div>
+<a class="back" href="../">← 返回主编台</a></div></header>
+<main>
+<div class="card" style="margin-top:0">
+ <div class="hint">第 01 期 · 20261224-xingfuzhe-tuirang · 《让开半步》</div>
+ <div class="lead">幸福者退让原则</div>
+ <div class="hint">拥有得越多的人，越经不起孤注一掷——让步不是认输，是<b>不玩这局</b>。</div>
+ <div class="badges"><span class="badge on">A6 · Amber Noir / 暖金暗影风</span><span class="badge">16:9</span>
+  <span class="badge">30 秒 · 4 clip</span><span class="badge">逐镜首帧</span><span class="badge">中文旁白稿</span></div>
+ <div class="hint">风格契约：<code>doorlessai/stickman-video-director · references/amber-noir.md</code>（MIT）。哑光黑圆头、短黑脖子、奶油白眼点、紧凑线嘴；琥珀照明 + 深梅紫阴影、棱角化 cel shading。</div>
+</div>
+
+<h2>① 30 秒 animatic 样片</h2>
+<div class="player"><video controls playsinline preload="metadata" poster="frames/S01_elevator.jpg">
+ <source src="a6_animatic.mp4" type="video/mp4">浏览器不支持，可<a href="a6_animatic.mp4" style="color:#e8a33d">下载 MP4</a>。
+</video></div>
+<div class="note" style="margin-top:12px"><b>这是 animatic，不是成片：无声、无配音、无 BGM、无真实动作。</b>
+ 沙盒没有 Flow / Veo 3.1 生视频与 Puck TTS 能力，按导演提案的约定以「逐镜首帧 + 轻微缓动 + 常驻标题 / VO 字幕 / 琥珀激活词 / 出处小字」交付，只验镜头顺序、字幕与节奏。
+ 真视频需在 Flow 里逐镜提交首帧 + 短动作提示词（≤8s/clip），再独立配中文旁白与 SFX。</div>
+
+<h2>② 4 个镜头 · 逐镜首帧</h2>
+<div class="shots">
+ <div class="shot"><a href="frames/S01_elevator.jpg" target="_blank"><img loading="lazy" src="frames/S01_elevator.jpg"></a>
+  <div class="c"><div class="t"><b>S01</b> 0.0–7.2s · 深夜公寓楼电梯厅</div>中景平视略带侧角。陌生人肩膀撞上阿让，牛皮纸袋晃了一下；阿让停住，眼点转向对方。<div class="hint">VO：深夜十一点，电梯门合上。一个满身酒气的人，撞了你一下。</div></div></div>
+ <div class="shot"><a href="frames/S02_phone.jpg" target="_blank"><img loading="lazy" src="frames/S02_phone.jpg"></a>
+  <div class="c"><div class="t"><b>S02</b> 7.2–14.6s · 同电梯厅</div>近景推到上半身。顶回去的话到嘴边，视线落到手机屏上家里那盏灯；肩膀松下来。<div class="hint">VO：那句顶回去的话，已经到嘴边。你忽然想起，家里那盏还亮着的灯。</div></div></div>
+ <div class="shot"><a href="frames/S03_sidestep.jpg" target="_blank"><img loading="lazy" src="frames/S03_sidestep.jpg"></a>
+  <div class="c"><div class="t"><b>S03</b> 14.6–22.0s · 走廊相框墙前</div>中远景略俯，身后相框（家、旅行、猫）把「筹码」演出来；侧身让开半步，对方愣住。<div class="hint">VO：你赢，只赢一口气；你输，可能输掉一整座城。激活词「一口气 / 一整座城」</div></div></div>
+ <div class="shot"><a href="frames/S04_door.jpg" target="_blank"><img loading="lazy" src="frames/S04_door.jpg"></a>
+  <div class="c"><div class="t"><b>S04</b> 22.0–30.0s · 走廊尽头家门前</div>跟在背后的中远景。推门走进暖光，没有回头。<div class="hint">VO：于是你侧过身，让开半步。让步不是认输，是我不玩这局。激活词「不玩这局」</div></div></div>
+</div>
+<div class="hint" style="margin-top:8px">点击缩略图看大图；原图 2048×1152 存主工程 <code>assets/first_frames/</code>，已去右下角水印。</div>
+
+<h2>③ 角色与视觉锁定（A6 cast lock）</h2>
+<div class="card"><table>
+ <tr><th>角色</th><th>设定</th></tr>
+ <tr><td><b>阿让</b>（幸福者）</td><td>哑光黑圆头、短黑脖子、小奶油白眼点、紧凑线嘴；深墨蓝大衣 + 琥珀色长围巾；怀里牛皮纸袋（长棍面包 + 一小束花）；手机屏亮着家里灯光照片</td></tr>
+ <tr><td><b>陌生人</b>（火药桶）</td><td>同款圆头与眼点；深梅色短夹克；空手、肩颈绷紧、拳微握</td></tr>
+ <tr><td><b>世界</b></td><td>深夜公寓楼电梯厅与走廊；琥珀壁灯 + 深梅紫阴影；远处一扇透暖光的家门；身后一排相框</td></tr>
+ <tr><td><b>一致性</b></td><td>全片冻结比例、服装、配色与道具；按故事换机位与地点，不复用同一张背景</td></tr>
+</table></div>
+
+<h2>④ 事实台账与边界</h2>
+<div class="note">「幸福者退让原则」是<b>网络流行语</b>，不是正统心理学结论；2026-12 入选《语言文字周报》年度十大网络流行语。
+ 稿与字幕不写成科学定论，逐条标出处；示意画面标「叙事示意，非统计口径」。批评意见（受害者有罪论嫌疑、权益受侵害时退让不应成为唯一选项）在片尾边界说明里承接。</div>
+<div class="card" style="margin-top:10px"><table>
+ <tr><th>#</th><th>事实 / 表述</th><th>口径</th></tr>
+ <tr><td>F1</td><td>生活安稳、家庭美满、拥有更多牵挂的人，遇到情绪不稳定的人主动退让以避免冲突</td><td>网络热词，非正统心理学观点</td></tr>
+ <tr><td>F3</td><td>2026-12-10《语言文字周报》发布 2026 年十大网络流行语，「幸福者退让」上榜</td><td>时效性事实，带日期</td></tr>
+ <tr><td>F4</td><td>卡尼曼损失厌恶：面对同样数量的收益和损失，人认为损失更难以忍受</td><td>「一百 / 两百」是打比方，不是统计口径</td></tr>
+ <tr><td>F5</td><td>谢林《冲突的战略》「胆小鬼博弈」：先打方向盘的一方并非输了，而是选择不玩</td><td>博弈论类比，示意画面标「叙事示意」</td></tr>
+ <tr><td>F7</td><td>争议：批评者认为有「受害者有罪论」嫌疑；权益受侵害或恶意骚扰时退让不应成为唯一选项</td><td>片尾必须带边界说明，避免劝退式误导</td></tr>
+</table></div>
+
+<h2>⑤ 逐镜提示词与交付边界</h2>
+<div class="card">
+ <div class="hint">每段首帧提示词独立描述 style / visible cast / world / composition / constraints，无占位符，可直接粘进生图工具；在 Flow 里把对应首帧加入 <code>Video → Frames → Start</code> 再提交短 motion prompt。演员无声，旁白全部后期独立配置。</div>
+ <div style="margin-top:10px">主工程路径：<code>projects/web-coding-awards/episodes/20261224-xingfuzhe-tuirang/</code><br>
+ 分镜表：<code>data/storyboard.json</code> · 导演提案：<code>data/director_proposal.md</code> · 事实台账：<code>data/facts.md</code> · 提示词包：<code>data/prompts/first_frame_and_motion.md</code></div>
+ <div class="good" style="margin-top:10px">已完成：4 张逐镜首帧、30 秒 animatic、4 段中文旁白逐字稿、事实台账、可直接提交 Flow 的首帧与动作提示词。<br>
+ 未完成（需外部能力）：Veo 3.1 逐镜生视频、Puck 中文 TTS、SFX 混音、成片渲染。</div>
+</div>
+</main>
+<footer>稿是唯一源头 · 画面由稿里的具象名词决定 · 示意画面标「叙事示意，非统计口径」</footer>
+</body></html>
