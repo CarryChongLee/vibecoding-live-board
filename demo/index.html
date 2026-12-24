@@ -175,7 +175,7 @@ function paneStory(e){
    `<h3>画面 · ${set.images.length} 张</h3><div class="imgs">${set.images.map(i=>`<div class="icard" onclick="lb('${esc(i.url)}','${esc(i.caption)}')"><img loading="lazy" src="${esc(i.url)}"><div class="c">${esc(i.caption)}</div></div>`).join('')}</div>`+
    (z.indexRaw&&ep==='20261223-zhuimi-yuhao'?`<h3>50 镜索引（节选）</h3><div class="card"><table>
      <tr><th>#</th><th>句ID</th><th>帧区间</th><th>版式</th><th>标题 / 数字 / 引文</th><th>样帧字幕</th></tr>
-     ${z.indexRaw.split('\\n').filter(l=>l.startswith('| ')&&!l.includes('---')).slice(1,11).map(l=>'<tr>'+l.split('|').slice(1,-1).map(x=>`<td class="c">${esc(x.trim())}</td>`).join('')+'</tr>').join('')}</table></div>`:'');
+     ${z.indexRaw.split('\\n').filter(l=>l.startsWith('| ')&&!l.includes('---')).slice(1,11).map(l=>'<tr>'+l.split('|').slice(1,-1).map(x=>`<td class="c">${esc(x.trim())}</td>`).join('')+'</tr>').join('')}</table></div>`:'');
 }
 function paneVideo(e){
   return `<h3>成片状态</h3>
