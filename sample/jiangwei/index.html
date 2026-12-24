@@ -48,36 +48,29 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
  <div class="hint">20261224-jiangwei-pipei · 评估性假说 / 送礼心理</div>
  <div class="lead">降维匹配</div>
  <div class="hint">花得更少，却更显大方？——同一笔钱，落在品类的哪一层。</div>
- <div class="badges"><span class="badge on">v3 · 参考片视觉复刻</span><span class="badge on">3:4 竖版</span>
+ <div class="badges"><span class="badge on">v4 · 逐幕严格复刻</span><span class="badge on">3:4 竖版</span>
   <span class="badge on">无旁白 · 纯卡点</span><span class="badge">52 秒</span><span class="badge">120 BPM</span><span class="badge">代码逐帧 + 程序化节拍</span></div>
 </div>
 
-<h2>① v3 复刻正片（开声音看）</h2>
-<div class="player"><video controls playsinline preload="metadata" poster="frames_v3/A1_open.jpg">
- <source src="jiangwei_v3_52s.mp4" type="video/mp4">浏览器不支持，可<a href="jiangwei_v3_52s.mp4" style="color:#f0b840">下载 MP4</a>。
+<h2>① v4 复刻正片（开声音看）</h2>
+<div class="player"><video controls playsinline preload="metadata" poster="frames_v4/A1_open.jpg">
+ <source src="jiangwei_v4_52s.mp4" type="video/mp4">浏览器不支持，可<a href="jiangwei_v4_52s.mp4" style="color:#f0b840">下载 MP4</a>。
 </video></div>
-<div class="good" style="margin-top:12px"><b>这次是逐帧复刻，不是猜</b>：从视频号原片（1080×1440 / 53.4s）取回真实画面，逐秒拆解后写成 <code>data/visual_spec.md</code>，再按规格重绘。黑底 + 四角青绿发光点、顶部两行常驻发光标题、左上金框小标签、幕标题与灰色出处注、极简发光细线图标、发光描边卡、品类区间滑块、底部琥珀橙发光字幕每 2 秒卡点、最底品牌条——全部对齐。</div>
+<div class="good" style="margin-top:12px"><b>v4 是按原片逐秒抽帧实测的版式骨架重绘</b>：先取回视频号原片（1080×1440 / 53.4s）逐秒拆解，再逐幕对齐——每幕的框结构（单卡 / 双列 / 无框）、字号、坐标、颜色、小人形态（实心发光点 + 半圆拱）、对话气泡、X 叉号、两行小字字幕、品类区间滑块，都照原片落位。v3 的毛病（字放大加粗、重复文字、自创幕内容、双卡替单卡、小字糊成色块）全部修掉。规格见 <code>data/visual_spec.md</code>。</div>
 <div class="note" style="margin-top:10px"><b>形态仍是「没旁白、纯卡点」</b>：全片无解说、无人声，画面与音轨都由代码合成（<code>画面 = f(t)</code> + numpy 合成 PCM），无随机漂移、无外部视频或音乐模型；120 BPM 每拍 kick+hat，字幕卡点给重音，换幕 riser + impact。<b>音轨是程序化电子节拍，不是成品 BGM</b>；视觉已按 120 BPM 对齐，可直接替换成真人编曲音轨。<br>
- <span class="hint">历史版本留作对照：<a href="jiangwei_v2_32s.mp4" style="color:var(--accent)">v2 浅色实验界面</a> · <a href="jiangwei_32s.mp4" style="color:var(--accent)">v1 暗色抽象尺</a>。三版卡点表与事实台账同源，只换视觉。</span></div>
+ <span class="hint">历史版本留作对照：<a href="jiangwei_v3_52s.mp4" style="color:var(--accent)">v3 复刻初版</a> · <a href="jiangwei_v2_32s.mp4" style="color:var(--accent)">v2 浅色实验界面</a> · <a href="jiangwei_32s.mp4" style="color:var(--accent)">v1 暗色抽象尺</a>。四版卡点表与事实台账同源，只换视觉。</span></div>
 
-<h2>② 8 幕 · 逐秒卡点</h2>
+<h2>② 9 幕 · 逐秒卡点</h2>
 <div class="grid">
- <div class="shot"><a href="frames_v3/A1_open.jpg" target="_blank"><img loading="lazy" src="frames_v3/A1_open.jpg"></a>
-  <div class="c"><b>A1 · 0–6s</b> 金框开场「少即是多」+ 每期一招轮播。</div></div>
- <div class="shot"><a href="frames_v3/A2_coat.jpg" target="_blank"><img loading="lazy" src="frames_v3/A2_coat.jpg"></a>
-  <div class="c"><b>A2 · 6–12s</b> 弧线小人「你 / 朋友」+ 线稿大衣，大件里的基础款。</div></div>
- <div class="shot"><a href="frames_v3/A3_scarf.jpg" target="_blank"><img loading="lazy" src="frames_v3/A3_scarf.jpg"></a>
-  <div class="c"><b>A3 · 12–18s</b> 同样预算换选法，线稿围巾 + 问号。</div></div>
- <div class="shot"><a href="frames_v3/A4_exp.jpg" target="_blank"><img loading="lazy" src="frames_v3/A4_exp.jpg"></a>
-  <div class="c"><b>A4 · 18–26s</b> 1998 实验双卡：$45 围巾 5–50 / $55 大衣 50–500，区间滑块。</div></div>
- <div class="shot"><a href="frames_v3/A5_result.jpg" target="_blank"><img loading="lazy" src="frames_v3/A5_result.jpg"></a>
-  <div class="c"><b>A5 · 26–34s</b> 青绿心形 vs 灰心形：单独评价更慷慨；摆一起才反转。</div></div>
- <div class="shot"><a href="frames_v3/A6_why.jpg" target="_blank"><img loading="lazy" src="frames_v3/A6_why.jpg"></a>
-  <div class="c"><b>A6 · 34–42s</b> 为什么：相对位置更好判断，围巾顶层 / 大衣底层。</div></div>
- <div class="shot"><a href="frames_v3/A7_rule.jpg" target="_blank"><img loading="lazy" src="frames_v3/A7_rule.jpg"></a>
-  <div class="c"><b>A7 · 42–48s</b> 记住这招 + 「仅单独送礼时适用」条件标注。</div></div>
- <div class="shot"><a href="frames_v3/A8_next.jpg" target="_blank"><img loading="lazy" src="frames_v3/A8_next.jpg"></a>
-  <div class="c"><b>A8 · 48–52s</b> 下一招：怕问问题显得笨？关注，下回见。</div></div>
+ <div class="shot"><a href="frames_v4/A1_open.jpg" target="_blank"><img loading="lazy" src="frames_v4/A1_open.jpg"></a><div class="c"><b>A1 · 0–4s</b> 金框开场「少即是多」+ 副行与红字钩子。</div></div>
+ <div class="shot"><a href="frames_v4/A2_coat.jpg" target="_blank"><img loading="lazy" src="frames_v4/A2_coat.jpg"></a><div class="c"><b>A2 · 4–12s</b> 大件里的基础款：小人 + 发光大衣 + 气泡 / 叉号。</div></div>
+ <div class="shot"><a href="frames_v4/A3_scarf.jpg" target="_blank"><img loading="lazy" src="frames_v4/A3_scarf.jpg"></a><div class="c"><b>A3 · 12–18s</b> 小件里的顶配：围巾 + 问号 + 两行字幕。</div></div>
+ <div class="shot"><a href="frames_v4/A4_exp.jpg" target="_blank"><img loading="lazy" src="frames_v4/A4_exp.jpg"></a><div class="c"><b>A4 · 18–24s</b> 1998 实验单卡：$45 围巾 + 区间滑块。</div></div>
+ <div class="shot"><a href="frames_v4/A5_exp2.jpg" target="_blank"><img loading="lazy" src="frames_v4/A5_exp2.jpg"></a><div class="c"><b>A5 · 24–26s</b> 双列小框：围巾 5–50 / 大衣 50–500。</div></div>
+ <div class="shot"><a href="frames_v4/A6_result.jpg" target="_blank"><img loading="lazy" src="frames_v4/A6_result.jpg"></a><div class="c"><b>A6 · 26–34s</b> 单卡双心形：青绿更慷慨 / 灰不如围巾。</div></div>
+ <div class="shot"><a href="frames_v4/A7_why.jpg" target="_blank"><img loading="lazy" src="frames_v4/A7_why.jpg"></a><div class="c"><b>A7 · 34–42s</b> 为什么：双列框 + 品类滑块 + 排在顶层 / 底层。</div></div>
+ <div class="shot"><a href="frames_v4/A8_rule.jpg" target="_blank"><img loading="lazy" src="frames_v4/A8_rule.jpg"></a><div class="c"><b>A8 · 42–50s</b> 记住这招 + 金框「送小件里的顶配」+ 条件标注。</div></div>
+ <div class="shot"><a href="frames_v4/A9_next.jpg" target="_blank"><img loading="lazy" src="frames_v4/A9_next.jpg"></a><div class="c"><b>A9 · 50–52s</b> 下一招：怕问问题显得笨？关注，下回见。</div></div>
 </div>
 
 <h2>③ 事实台账与边界</h2>
@@ -97,8 +90,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <h2>④ 工程与下一步</h2>
 <div class="card">
  <div class="hint">主工程：<code>projects/web-coding-awards/episodes/20261224-jiangwei-pipei/</code><br>
- 脚本：<code>kit/make_jiangwei_v3.py</code>（当前版）、v2 / v1 留作对照 · 复刻规格：<code>data/visual_spec.md</code> · 卡点表：<code>data/beatmap.json</code> · 事实台账：<code>data/facts.md</code></div>
- <div class="good" style="margin-top:10px"><b>已完成</b>：v3 竖版复刻带音成片、8 幕逐秒卡点、逐帧拆解规格文档、程序化节拍音轨、事实台账与边界标注、看板接入。<br>
+ 脚本：<code>kit/make_jiangwei_v4.py</code>（当前版）、v3 / v2 / v1 留作对照 · 复刻规格：<code>data/visual_spec.md</code> · 卡点表：<code>data/beatmap.json</code> · 事实台账：<code>data/facts.md</code></div>
+ <div class="good" style="margin-top:10px"><b>已完成</b>：v4 逐幕严格复刻带音成片、9 幕逐秒卡点、逐帧拆解规格文档、程序化节拍音轨、事实台账与边界标注、看板接入。<br>
  <b>可选的下一步</b>：换真人编曲 BGM（视觉已按 120 BPM 对齐）；把 <code>visual_spec.md</code> 抽成通用模板给第 03 期复用；补 16:9 横版重排版。</div>
 </div>
 </main>
