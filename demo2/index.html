@@ -12,7 +12,10 @@
  --serif:Georgia,"Songti SC","STSong",serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:#d8d2c6 transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d8d2c6;border-radius:99px;border:2px solid var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 var(--sans)}
 button{font:inherit;color:inherit}
 /* ---------- 顶栏：项目横滑 ---------- */
@@ -107,7 +110,8 @@ details ul{margin:12px 0 0;padding-left:20px;color:var(--ink2)}details li{margin
 #drawer.open{transform:translateY(0)}
 #drawer .dh{padding:16px 18px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 #drawer .dh b{font:600 16px var(--serif);flex:1}
-#drawer .dl{overflow:auto;padding:10px 14px 24px}
+#drawer .dl{overflow:auto;padding:10px 14px 24px;scrollbar-width:none}
+#drawer .dl::-webkit-scrollbar{display:none}
 .epi{padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer}
 .epi.sel{border-color:var(--accent);background:var(--accent-soft)}
 .epi .d{font-weight:600;font-size:13.5px}.epi .m{color:var(--muted);font-size:11px;margin-top:2px}
@@ -117,7 +121,18 @@ details ul{margin:12px 0 0;padding-left:20px;color:var(--ink2)}details li{margin
 @media(min-width:1024px){
  header .hrow,#projs,.eprow,.flow{padding-left:28px;padding-right:28px}
  main{padding:26px 28px 60px;display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:start}
- #rail{position:sticky;top:130px;max-height:calc(100vh - 160px);overflow:auto}
+ #rail{position:sticky;top:142px;align-self:start}
+ /* 桌面左栏：紧凑期目录，不再是带独立滚动条的卡片堆 */
+ #rail .rt{font:600 10.5px/1.4 var(--sans);letter-spacing:1.5px;color:var(--muted);
+  padding:0 4px 10px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line2)}
+ #rail .epi{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  padding:9px 10px;margin:0;box-shadow:none}
+ #rail .epi:hover{background:var(--surface2)}
+ #rail .epi.sel{background:var(--accent-soft);border-left:2px solid var(--accent);padding-left:8px}
+ #rail .epi .d{font-size:12.5px;font-weight:500}
+ #rail .epi .m{font-size:10px}
+ #rail .bar{margin-top:6px;gap:2px}
+ #rail .bar i{height:3px}
  #tabbar{display:none}
  #content{min-width:0}
  .imgs{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
@@ -165,7 +180,10 @@ function render(){
  $('rail').innerHTML=railHTML(); $('dl').innerHTML=railHTML(true);
  $('content').innerHTML=railTop(p,e)+(({input:paneInput,script:paneScript,story:paneStory,video:paneVideo,ledger:paneLedger})[tab])(e)+designNote();
 }
-function railHTML(drawer){return D.episodes.filter(x=>x.project===proj).map(e=>`<div class="epi${e.id===ep?' sel':''}" onclick="setEp('${e.id}')">
+function railHTML(drawer){
+ const list=D.episodes.filter(x=>x.project===proj);
+ const head=drawer?'':`<div class="rt"><span>期目录</span><span>${list.length} 期</span></div>`;
+ return head+list.map(e=>`<div class="epi${e.id===ep?' sel':''}" onclick="setEp('${e.id}')">
  <div class="d">${esc(e.id)}</div><div class="m">${esc(curProj().series)} · ${e.files.length} 文件</div>
  <div class="bar">${STAGES.map(s=>`<i class="${e.stages[s]?'ok':'miss'}"></i>`).join('')}</div></div>`).join('')}
 function railTop(p,e){return `<div class="sec" style="margin-top:0"><div class="lead">${esc(p.name)} <span style="color:var(--muted);font-size:15px">/ ${esc(e?e.id:'')}</span></div>
