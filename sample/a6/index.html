@@ -50,22 +50,25 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
  <div class="lead">幸福者退让原则</div>
  <div class="hint">拥有得越多的人，越经不起孤注一掷——让步不是认输，是<b>不玩这局</b>。</div>
  <div class="badges"><span class="badge on">A6 · Amber Noir / 暖金暗影风</span><span class="badge">16:9</span>
-  <span class="badge on">快剪 12 秒</span><span class="badge">4 clip</span><span class="badge">8 字幕卡点</span><span class="badge">中文旁白稿</span></div>
+  <span class="badge on">代码逐帧动画 · 12 秒</span><span class="badge">4 clip</span><span class="badge">8 字幕卡点</span><span class="badge">中文旁白稿</span></div>
  <div class="hint">风格契约：<code>doorlessai/stickman-video-director · references/amber-noir.md</code>（MIT）。哑光黑圆头、短黑脖子、奶油白眼点、紧凑线嘴；琥珀照明 + 深梅紫阴影、棱角化 cel shading。</div>
 </div>
 
-<h2>① 12 秒快剪 animatic（默认）</h2>
+<h2>① 12 秒代码逐帧动画（默认，人物真的在动）</h2>
 <div class="player"><video controls playsinline preload="metadata" poster="frames/S01_elevator.jpg">
- <source src="a6_animatic_fast.mp4" type="video/mp4">浏览器不支持，可<a href="a6_animatic_fast.mp4" style="color:#e8a33d">下载 MP4</a>。
+ <source src="a6_animated.mp4" type="video/mp4">浏览器不支持，可<a href="a6_animated.mp4" style="color:#e8a33d">下载 MP4</a>。
 </video></div>
-<div class="good" style="margin-top:12px"><b>节奏改了什么</b>：每镜 7.2–8.0s → <b>3.0s</b>，总长 30s → <b>12s</b>；每段旁白拆成两个字幕，<b>每 1.5s 卡一次</b>（共 8 个卡点）；推近 1.00→1.12 比原版明显；镜间硬切加 0.1s 闪白。首帧、旁白逐字内容、风格契约都没动。</div>
-<div class="note" style="margin-top:10px"><b>这是 animatic，不是成片：无声、无配音、无 BGM、无真实动作。</b>
- 沙盒没有 Flow / Veo 3.1 生视频与 Puck TTS 能力，按导演提案的约定以「逐镜首帧 + 缓动 + 常驻标题 / VO 字幕 / 琥珀激活词 / 出处小字」交付，只验镜头顺序、字幕与节奏。
- 真视频需在 Flow 里逐镜提交首帧 + 短动作提示词（≤8s/clip），再独立配中文旁白与 SFX。</div>
-<div class="card" style="margin-top:10px"><h3>节奏对照 · 原版 30 秒</h3>
+<div class="good" style="margin-top:12px"><b>这版不再是静态图</b>：288 帧全部由代码按 <code>画面 = f(t)</code> 逐帧绘制，无随机、无时钟、无外部视频模型。角色是简笔火柴人骨骼动画，四段各有明确动作：
+ <br>· S01 陌生人迎面走近撞上，纸袋晃、阿让转头、撞击涟漪
+ <br>· S02 推近景，手抬到半途又收回按住纸袋，手机屏亮起
+ <br>· S03 三幅相框逐个亮起，阿让侧身让半步，陌生人走过让出的通道
+ <br>· S04 背影走向家门，门缝暖光铺到地砖上，门合上走廊转暗
+ <br>琥珀壁灯光晕、深梅紫阴影、常驻标题、8 个字幕卡点、琥珀激活词、出处小字全部保留。</div>
+<div class="note" style="margin-top:10px"><b>仍是代码动画，不是 Veo 成片</b>：无声、无配音、无 BGM；质感是简笔 cel-shading 近似，不是 A6 官方样片那种分层全彩插画。沙盒无 Flow / Veo 3.1 生成式视频、无 Puck TTS，但这类知识片本来就是「代码逐帧成片」，所以动态本身可以完全做出来。真质感需在 Flow 里逐镜提交首帧 + 短动作提示词，再独立配中文旁白与 SFX。</div>
+<div class="card" style="margin-top:10px"><h3>对照 · 首帧 animatic 两版（人物不动）</h3>
+ <div class="hint" style="margin-bottom:8px"><a href="a6_animatic_fast.mp4" style="color:var(--accent)">12 秒快剪</a> · <a href="a6_animatic.mp4" style="color:var(--accent)">30 秒原版</a>：都是「首帧图 + 相机推近」，只用来对照节奏与镜头顺序。</div>
  <video controls playsinline preload="none" style="width:100%;border-radius:8px;background:#000" poster="frames/S01_elevator.jpg">
-  <source src="a6_animatic.mp4" type="video/mp4"></video>
- <div class="hint" style="margin-top:6px">原版按导演提案节奏：4 镜 30 秒、4 个字幕、zoom 1.00→1.01。保留作对照，两版首帧与旁白完全相同。</div></div>
+  <source src="a6_animatic_fast.mp4" type="video/mp4"></video></div>
 
 <h2>② 4 个镜头 · 逐镜首帧</h2>
 <div class="shots">
@@ -106,7 +109,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
  <div class="hint">每段首帧提示词独立描述 style / visible cast / world / composition / constraints，无占位符，可直接粘进生图工具；在 Flow 里把对应首帧加入 <code>Video → Frames → Start</code> 再提交短 motion prompt。演员无声，旁白全部后期独立配置。</div>
  <div style="margin-top:10px">主工程路径：<code>projects/web-coding-awards/episodes/20261224-xingfuzhe-tuirang/</code><br>
  分镜表：<code>data/storyboard.json</code> · 导演提案：<code>data/director_proposal.md</code> · 事实台账：<code>data/facts.md</code> · 提示词包：<code>data/prompts/first_frame_and_motion.md</code></div>
- <div class="good" style="margin-top:10px">已完成：4 张逐镜首帧、<b>12 秒快剪 + 30 秒原版</b>两版 animatic、4 段中文旁白逐字稿（快剪拆 8 卡点）、事实台账、可直接提交 Flow 的首帧与动作提示词。<br>
+ <div class="good" style="margin-top:10px">已完成：4 张逐镜首帧、<b>12 秒代码逐帧动画（动态）</b> + 12 秒快剪 / 30 秒原版两版 animatic、4 段中文旁白逐字稿（拆 8 卡点）、事实台账、可直接提交 Flow 的首帧与动作提示词。<br>
  未完成（需外部能力）：Veo 3.1 逐镜生视频、Puck 中文 TTS、SFX 混音、成片渲染。</div>
 </div>
 </main>
