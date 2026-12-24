@@ -48,30 +48,31 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
  <div class="hint">20261224-jiangwei-pipei · 评估性假说 / 送礼心理</div>
  <div class="lead">降维匹配</div>
  <div class="hint">花得更少，却更显大方？——同一笔钱，落在品类的哪一层。</div>
- <div class="badges"><span class="badge on">无旁白 · 纯卡点</span><span class="badge on">BPM 120 · 64 拍</span>
-  <span class="badge">32 秒</span><span class="badge">16:9</span><span class="badge">代码逐帧 + 程序化节拍</span></div>
+ <div class="badges"><span class="badge on">v2 · 浅色实验界面</span><span class="badge on">无旁白 · 纯卡点</span>
+  <span class="badge on">BPM 120 · 64 拍</span><span class="badge">32 秒</span><span class="badge">16:9</span><span class="badge">代码逐帧 + 程序化节拍</span></div>
 </div>
 
-<h2>① 正片（开声音看）</h2>
-<div class="player"><video controls playsinline preload="metadata" poster="frames/A1_hook.jpg">
- <source src="jiangwei_32s.mp4" type="video/mp4">浏览器不支持，可<a href="jiangwei_32s.mp4" style="color:#e8a33d">下载 MP4</a>。
+<h2>① v2 正片（开声音看）</h2>
+<div class="player"><video controls playsinline preload="metadata" poster="frames_v2/A1_hook.jpg">
+ <source src="jiangwei_v2_32s.mp4" type="video/mp4">浏览器不支持，可<a href="jiangwei_v2_32s.mp4" style="color:#e8a33d">下载 MP4</a>。
 </video></div>
-<div class="good" style="margin-top:12px"><b>这版按「没旁白、纯卡点配乐」的形态重做</b>：全片无解说、无人声，靠每 0.5 秒一个视觉事件 + 程序化四四拍推进。画面与音轨都由代码合成（<code>画面 = f(t)</code> + numpy 合成 PCM），无随机漂移、无外部视频或音乐模型；每 8 拍换幕给一次 riser + impact，拍头有画面脉冲与四角亮线，卡点和 kick 严格对齐。</div>
-<div class="note" style="margin-top:10px"><b>不演剧情，画概念</b>：上一期是深夜电梯厅的叙事分镜，这期全部是信息可视化——两条品类区间尺、价格光点、层级翻转、结论卡。这是这类知识片该有的密度。<b>音轨是程序化电子节拍（kick / hat / bass / impact），不是成品 BGM</b>；要更「带劲」可换成真人编曲的 BGM，视觉卡点已按 120 BPM 对齐，直接替换音轨即可。</div>
+<div class="good" style="margin-top:12px"><b>按参考片视觉重做了一版</b>：v1 是深梅紫暗底 + 火柴人线条 + 抽象区间尺，像叙事分镜不像知识短片。v2 换成<b>米白纸底 + 墨黑大字 + 金黄单一强调</b>，一屏一个「实验界面」卡，用扁平矢量具象物（大衣 / 围巾 / 手表 / 巧克力 / 礼盒 / 金币）代替抽象图表；去掉长期占版面的角标栏与出处条，出处集中到片尾；字重分层、数字滚动、元素级弹入，不再整屏闪白。</div>
+<div class="note" style="margin-top:10px"><b>形态仍是「没旁白、纯卡点」</b>：全片无解说、无人声，每 0.5 秒一个视觉事件 + 程序化四四拍。画面与音轨都由代码合成（<code>画面 = f(t)</code> + numpy 合成 PCM），无随机漂移、无外部视频或音乐模型；每 8 拍换幕给 riser + impact，卡点与 kick 严格对齐。<b>音轨是程序化电子节拍，不是成品 BGM</b>；视觉已按 120 BPM 对齐，可直接替换成真人编曲音轨。<br>
+ <span class="hint">v1 暗色版留作对照：<a href="jiangwei_32s.mp4" style="color:var(--accent)">下载 / 播放 v1</a>。两版音轨、卡点表与事实台账完全相同，只换视觉。</span></div>
 
 <h2>② 6 幕 · 64 拍卡点</h2>
 <div class="grid">
- <div class="shot"><a href="frames/A1_hook.jpg" target="_blank"><img loading="lazy" src="frames/A1_hook.jpg"></a>
+ <div class="shot"><a href="frames_v2/A1_hook.jpg" target="_blank"><img loading="lazy" src="frames_v2/A1_hook.jpg"></a>
   <div class="c"><div class="t"><b>A1 · 0–4s（拍 0–8）</b> 钩子</div>发光金币堆 + 礼盒，「花得更少」/「却更显大方？」逐拍弹出。</div></div>
- <div class="shot"><a href="frames/A2_scales.jpg" target="_blank"><img loading="lazy" src="frames/A2_scales.jpg"></a>
+ <div class="shot"><a href="frames_v2/A2_scales.jpg" target="_blank"><img loading="lazy" src="frames_v2/A2_scales.jpg"></a>
   <div class="c"><div class="t"><b>A2 · 4–12s（拍 8–24）</b> 实验界面</div>两条品类区间尺逐拍画出：围巾 5–50 / 大衣 50–500；45 与 55 光点落位，标「顶配 / 入门」。</div></div>
- <div class="shot"><a href="frames/A3_single.jpg" target="_blank"><img loading="lazy" src="frames/A3_single.jpg"></a>
+ <div class="shot"><a href="frames_v2/A3_single.jpg" target="_blank"><img loading="lazy" src="frames_v2/A3_single.jpg"></a>
   <div class="c"><div class="t"><b>A3 上 · 12–16s</b> 单独评价</div>围巾侧亮起「更慷慨」；机制：人判断不了绝对价值，只能看它在同类里算好还是差。</div></div>
- <div class="shot"><a href="frames/A3_joint.jpg" target="_blank"><img loading="lazy" src="frames/A3_joint.jpg"></a>
+ <div class="shot"><a href="frames_v2/A3_joint.jpg" target="_blank"><img loading="lazy" src="frames_v2/A3_joint.jpg"></a>
   <div class="c"><div class="t"><b>A3 下 · 16–20s</b> 联合评价</div>两件摆一起 → 结论反转，箭头翻转；标注「评估性假说 · 只在单独评价时成立」。</div></div>
- <div class="shot"><a href="frames/A4_example.jpg" target="_blank"><img loading="lazy" src="frames/A4_example.jpg"></a>
+ <div class="shot"><a href="frames_v2/A4_example.jpg" target="_blank"><img loading="lazy" src="frames_v2/A4_example.jpg"></a>
   <div class="c"><div class="t"><b>A4 · 20–26s（拍 40–52）</b> 第二个例子</div>200 元预算卡翻转：普通手表 vs 一小盒巧克力，层级条对比；画面标「举例，不是实验内容」。</div></div>
- <div class="shot"><a href="frames/A5_rule.jpg" target="_blank"><img loading="lazy" src="frames/A5_rule.jpg"></a>
+ <div class="shot"><a href="frames_v2/A5_rule.jpg" target="_blank"><img loading="lazy" src="frames_v2/A5_rule.jpg"></a>
   <div class="c"><div class="t"><b>A5 · 26–30s（拍 52–60）</b> 招式与边界</div>「别送大件里的普通款 / 送小件里的顶配」+ 条件标注「仅单独送礼」+ 出处与复现局限。</div></div>
 </div>
 
@@ -92,8 +93,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <h2>④ 工程与下一步</h2>
 <div class="card">
  <div class="hint">主工程：<code>projects/web-coding-awards/episodes/20261224-jiangwei-pipei/</code><br>
- 脚本：<code>projects/web-coding-awards/kit/make_jiangwei.py</code> · 卡点表：<code>data/beatmap.json</code> · 事实台账：<code>data/facts.md</code></div>
- <div class="good" style="margin-top:10px"><b>已完成</b>：32 秒无旁白带音成片、64 拍卡点、6 幕信息可视化、程序化节拍音轨、事实台账与边界标注、看板接入。<br>
+ 脚本：<code>kit/make_jiangwei_v2.py</code>（当前版）、<code>kit/make_jiangwei.py</code>（v1 暗色对照） · 卡点表：<code>data/beatmap.json</code> · 事实台账：<code>data/facts.md</code></div>
+ <div class="good" style="margin-top:10px"><b>已完成</b>：v2 浅色实验界面版 + v1 暗色对照两版 32 秒带音成片、64 拍卡点、6 幕信息可视化、程序化节拍音轨、事实台账与边界标注、看板接入。<br>
  <b>可选的下一步</b>：换真人编曲 BGM（视觉已按 120 BPM 对齐）；补一版 15 秒竖版卡点用于短视频；把同一套节拍引擎复用到第 03 期。</div>
 </div>
 </main>
