@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1026">
+<title>降维匹配 · 第 02 期 | Web Coding 知识大赏</title>
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--surface2:#fbfaf7;--ink:#1d2126;--ink2:#454b54;--muted:#8b9099;
+--line:#e8e4dc;--line2:#d8d2c6;--accent:#b2762b;--amber:#e8a33d;--noir:#2a1b33;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.95);backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--line);padding:12px 16px}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:600 17px/1.3 var(--serif)}.brand em{font-style:normal;color:var(--accent)}
+.back{margin-left:auto;font-size:12px;color:var(--accent);text-decoration:none;border:1px solid var(--line2);
+ border-radius:999px;padding:6px 12px;background:var(--surface)}
+main{max-width:960px;margin:0 auto;padding:18px 16px 64px}
+h2{font:600 20px/1.4 var(--serif);margin:28px 0 10px}
+h3{font:600 15px/1.5 var(--serif);margin:0 0 8px}
+.lead{font:600 25px/1.5 var(--serif);margin:6px 0}
+.hint{color:var(--muted);font-size:12px;line-height:1.7}
+.note{background:var(--surface2);border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--ink2)}
+.good{background:#f3f8f4;border:1px solid #d8e8dc;border-radius:10px;padding:12px 14px;font-size:12.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;
+ box-shadow:0 1px 3px rgba(30,25,15,.05),0 8px 28px rgba(30,25,15,.04)}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.badge{border:1px solid var(--line2);border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--ink2);background:var(--surface)}
+.badge.on{background:var(--noir);border-color:var(--noir);color:#fff}
+.player{background:var(--noir);border-radius:12px;padding:12px}
+video{display:block;width:100%;border-radius:8px;background:#000}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.shot img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.shot .c{padding:10px 12px;font-size:11.5px;line-height:1.7}
+.shot .c b{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11.5px}
+code{background:var(--surface2);padding:2px 5px;border-radius:4px;font-size:11.5px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32px}
+</style></head><body>
+<header><div class="hrow"><div class="brand">Web Coding 知识大赏 <em>· 第 02 期</em></div>
+<a class="back" href="../">← 返回主编台</a></div></header>
+<main>
+<div class="card" style="margin-top:0">
+ <div class="hint">20261224-jiangwei-pipei · 评估性假说 / 送礼心理</div>
+ <div class="lead">降维匹配</div>
+ <div class="hint">花得更少，却更显大方？——同一笔钱，落在品类的哪一层。</div>
+ <div class="badges"><span class="badge on">无旁白 · 纯卡点</span><span class="badge on">BPM 120 · 64 拍</span>
+  <span class="badge">32 秒</span><span class="badge">16:9</span><span class="badge">代码逐帧 + 程序化节拍</span></div>
+</div>
+
+<h2>① 正片（开声音看）</h2>
+<div class="player"><video controls playsinline preload="metadata" poster="frames/A1_hook.jpg">
+ <source src="jiangwei_32s.mp4" type="video/mp4">浏览器不支持，可<a href="jiangwei_32s.mp4" style="color:#e8a33d">下载 MP4</a>。
+</video></div>
+<div class="good" style="margin-top:12px"><b>这版按「没旁白、纯卡点配乐」的形态重做</b>：全片无解说、无人声，靠每 0.5 秒一个视觉事件 + 程序化四四拍推进。画面与音轨都由代码合成（<code>画面 = f(t)</code> + numpy 合成 PCM），无随机漂移、无外部视频或音乐模型；每 8 拍换幕给一次 riser + impact，拍头有画面脉冲与四角亮线，卡点和 kick 严格对齐。</div>
+<div class="note" style="margin-top:10px"><b>不演剧情，画概念</b>：上一期是深夜电梯厅的叙事分镜，这期全部是信息可视化——两条品类区间尺、价格光点、层级翻转、结论卡。这是这类知识片该有的密度。<b>音轨是程序化电子节拍（kick / hat / bass / impact），不是成品 BGM</b>；要更「带劲」可换成真人编曲的 BGM，视觉卡点已按 120 BPM 对齐，直接替换音轨即可。</div>
+
+<h2>② 6 幕 · 64 拍卡点</h2>
+<div class="grid">
+ <div class="shot"><a href="frames/A1_hook.jpg" target="_blank"><img loading="lazy" src="frames/A1_hook.jpg"></a>
+  <div class="c"><div class="t"><b>A1 · 0–4s（拍 0–8）</b> 钩子</div>发光金币堆 + 礼盒，「花得更少」/「却更显大方？」逐拍弹出。</div></div>
+ <div class="shot"><a href="frames/A2_scales.jpg" target="_blank"><img loading="lazy" src="frames/A2_scales.jpg"></a>
+  <div class="c"><div class="t"><b>A2 · 4–12s（拍 8–24）</b> 实验界面</div>两条品类区间尺逐拍画出：围巾 5–50 / 大衣 50–500；45 与 55 光点落位，标「顶配 / 入门」。</div></div>
+ <div class="shot"><a href="frames/A3_single.jpg" target="_blank"><img loading="lazy" src="frames/A3_single.jpg"></a>
+  <div class="c"><div class="t"><b>A3 上 · 12–16s</b> 单独评价</div>围巾侧亮起「更慷慨」；机制：人判断不了绝对价值，只能看它在同类里算好还是差。</div></div>
+ <div class="shot"><a href="frames/A3_joint.jpg" target="_blank"><img loading="lazy" src="frames/A3_joint.jpg"></a>
+  <div class="c"><div class="t"><b>A3 下 · 16–20s</b> 联合评价</div>两件摆一起 → 结论反转，箭头翻转；标注「评估性假说 · 只在单独评价时成立」。</div></div>
+ <div class="shot"><a href="frames/A4_example.jpg" target="_blank"><img loading="lazy" src="frames/A4_example.jpg"></a>
+  <div class="c"><div class="t"><b>A4 · 20–26s（拍 40–52）</b> 第二个例子</div>200 元预算卡翻转：普通手表 vs 一小盒巧克力，层级条对比；画面标「举例，不是实验内容」。</div></div>
+ <div class="shot"><a href="frames/A5_rule.jpg" target="_blank"><img loading="lazy" src="frames/A5_rule.jpg"></a>
+  <div class="c"><div class="t"><b>A5 · 26–30s（拍 52–60）</b> 招式与边界</div>「别送大件里的普通款 / 送小件里的顶配」+ 条件标注「仅单独送礼」+ 出处与复现局限。</div></div>
+</div>
+
+<h2>③ 事实台账与边界</h2>
+<div class="note">「少花钱反而更大方」<b>不是无条件结论</b>：只在单独送出、对方不做横向比价时成立。片中明确画了联合评价下的反转，并在片尾写了复现局限。</div>
+<div class="card" style="margin-top:10px"><table>
+ <tr><th>#</th><th>事实 / 表述</th><th>口径</th></tr>
+ <tr><td>F1</td><td>1998 年 Hsee 的实验：让参与者想象收到礼物，只看其中一件</td><td><i>Journal of Behavioral Decision Making</i>（OpenAlex 官方摘要 + 多源一致资料）；<b>未取得原文全文，片中不出现样本量与均值</b></td></tr>
+ <tr><td>F2</td><td>45 美元围巾，品类区间 5–50 美元 → 顶层</td><td>实验设定，逐字进画面</td></tr>
+ <tr><td>F3</td><td>55 美元大衣，品类区间 50–500 美元 → 底层</td><td>同上</td></tr>
+ <tr><td>F4 / F5</td><td>单独评价下围巾更慷慨；两件摆一起联合评价时反转</td><td>核心结论与<b>必须进片</b>的限定条件</td></tr>
+ <tr><td>F6</td><td>评估性假说：单独看一件时难判断绝对价值，只能看它在同类里算好还是差</td><td>机制，用两条区间尺表达</td></tr>
+ <tr><td>F7</td><td>200 元预算：普通手表 vs 一小盒巧克力</td><td>日常化举例，<b>不是实验内容</b></td></tr>
+ <tr><td>F8</td><td>「别送大件里的普通款，送小件里的顶配」</td><td>应用概括，仅单独送礼适用</td></tr>
+ <tr><td>F9</td><td>Vonasch 等 2023 复现：单独评价效应稳健，联合评价反转不如原实验稳定</td><td>局限说明，进片尾出处条</td></tr>
+</table></div>
+
+<h2>④ 工程与下一步</h2>
+<div class="card">
+ <div class="hint">主工程：<code>projects/web-coding-awards/episodes/20261224-jiangwei-pipei/</code><br>
+ 脚本：<code>projects/web-coding-awards/kit/make_jiangwei.py</code> · 卡点表：<code>data/beatmap.json</code> · 事实台账：<code>data/facts.md</code></div>
+ <div class="good" style="margin-top:10px"><b>已完成</b>：32 秒无旁白带音成片、64 拍卡点、6 幕信息可视化、程序化节拍音轨、事实台账与边界标注、看板接入。<br>
+ <b>可选的下一步</b>：换真人编曲 BGM（视觉已按 120 BPM 对齐）；补一版 15 秒竖版卡点用于短视频；把同一套节拍引擎复用到第 03 期。</div>
+</div>
+</main>
+<footer>画面与音轨由代码生成 · 无旁白 · 逐句出处 · 示意画面标「叙事示意，非统计口径」</footer>
+</body></html>
