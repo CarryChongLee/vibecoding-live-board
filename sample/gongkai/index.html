@@ -53,7 +53,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
  <source src="gongkai_dynamic_60s.mp4" type="video/mp4">浏览器不支持，可<a href="gongkai_dynamic_60s.mp4" style="color:#f0b840">下载 MP4</a>。
 </video></div>
 <div class="good" style="margin-top:12px"><b>人物和小物件现在是独立实例</b>：把 25 镜总览按 5×5 裁成代表帧当舞台位图，再从每镜抠出 <b>48 个对象 / 81 个实例</b>（沙发剪影、日历 23、飘落纸片、相机、kWh 表盘、蜡烛、串灯、三脚架、门、群像…），原区域用局部模糊修补背景，实例各自做 <code>sway / bob / drift / fall / flip / glow / orbit / reveal</code>，再贴回。人物微侧身、纸片下落旋转、日历翻页、窗格依次亮、相机轻晃——<b>不是整帧推近</b>。装帧层与内嵌字幕常驻不动，不新增一个字。</div>
-<div class="note" style="margin-top:10px"><b>为什么不是文生视频</b>：这正是 Flash 的「元件 / 实例」语义——位图无图层，按「矩形分区 + 遮罩 hole」框出对象，再逐实例做属性插值；tiles 把卡片、窗格、人群等分成 stagger 实例。模型不擅长稳定复现逐帧版式；我们离线把 1452 帧算完再烘焙成 H.264，可复现、无随机漂移。实测 S10 电表区相邻帧差是区外的 3.2 倍、S16 人物区 4.5 倍，说明动的是局部不是整帧。<br>
+<div class="note" style="margin-top:10px"><b>为什么不是文生视频</b>：这正是 Flash 的「元件 / 实例」语义——位图无图层，按「矩形分区 + 遮罩 hole」框出对象，再逐实例做属性插值；tiles 把卡片、窗格、人群等分成 stagger 实例。模型不擅长稳定复现逐帧版式；我们离线把 1452 帧算完再烘焙成 H.264，可复现、无随机漂移。实测 S10 电表区相邻帧差是区外的 3.8 倍、S16 人物区 8.7 倍，说明动的是局部不是整帧。<br>
 <span class="hint">音轨是克制的程序化 120 BPM 节拍（只为让卡点可见），不是成品 BGM，可直接替换。原片与分镜拼版为外部参考，不入库。</span></div>
 
 <h2>② 25 镜 · 切点索引</h2>
