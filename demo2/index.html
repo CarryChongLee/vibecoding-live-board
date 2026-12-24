@@ -225,7 +225,22 @@ details ul{margin:12px 0 0;padding-left:20px;color:var(--ink2)}details li{margin
 #lb img{max-width:96vw;max-height:84vh;object-fit:contain}
 #lb .c{color:#c9c4b8;font-size:12px;margin-top:14px;padding:0 20px;text-align:center}
 #lb .x{position:absolute;top:calc(16px + env(safe-area-inset-top));right:20px;font-size:30px;color:#fff;cursor:pointer;padding:6px 12px}
-</style></head><body>
+/* ---------- 访问口令门 ---------- */
+#gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+#gate .box{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:16px;
+ padding:28px 26px;box-shadow:var(--shadow)}
+#gate .tt{font:600 20px var(--serif);margin-bottom:6px}
+#gate .sub{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:18px}
+#gate input{width:100%;padding:11px 13px;border:1px solid var(--line2);border-radius:9px;font:14px var(--sans);
+ background:var(--surface2);outline:none}
+#gate input:focus{border-color:var(--accent)}
+#gate button{width:100%;margin-top:12px;padding:11px;border:0;border-radius:9px;background:var(--ink);color:#fff;
+ font-size:14px;cursor:pointer;min-height:42px}
+#gate button:hover{opacity:.88}
+#gate .er{color:var(--up);font-size:12px;margin-top:10px;min-height:18px}
+#gate .tip{color:var(--muted);font-size:10.5px;line-height:1.7;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+body.locked{overflow:hidden}
+</style></head><body class="locked">
 <header><div class="hrow"><div class="brand">主编台 <em>· 移动优先</em></div><div class="stamp">稿是唯一源头</div></div>
 <div id="projs"></div></header>
 <div class="epbar"><div class="eprow"><div class="epname" id="epname"></div>
@@ -235,6 +250,12 @@ details ul{margin:12px 0 0;padding-left:20px;color:var(--ink2)}details li{margin
 <div id="tabbar"></div>
 <div id="mask" onclick="closeDrawer()"></div>
 <div id="drawer"><div class="dh"><b>选择一期</b><button class="drawerbtn" onclick="closeDrawer()">关闭</button></div><div class="dl" id="dl"></div></div>
+<div id="gate"><div class="box"><div class="tt">主编台 · 访问确认</div>
+ <div class="sub">内部制作看板，请输入访问口令。本机记住 30 天，换设备需重新输入。</div>
+ <input id="gp" type="password" placeholder="访问口令" autocomplete="off" autofocus>
+ <div class="er" id="ge"></div><button onclick="unlock()">进入看板</button>
+ <div class="tip">提示：此页托管在公开静态站上，口令只遮挡页面渲染，不构成数据访问控制；页面源码与已发布图片仍可被直接读取。敏感内容请勿依赖本页保密。</div>
+ </div></div>
 <div class="toast" id="toast"></div>
 <div id="lb"><span class="x" onclick="lbClose()">×</span><img id="lbi"><div class="c" id="lbc"></div></div>
 <script>
@@ -495,5 +516,35 @@ function lb(u,c){$('lbi').src=u;$('lbc').textContent=c;$('lb').style.display='fl
 function lbClose(){$('lb').style.display='none'}
 $('lb').onclick=ev=>{if(ev.target.id==='lb'||ev.target.id==='lbi')lbClose()};
 document.onkeydown=e=>{if(e.key==='Escape'){lbClose();closeDrawer()}};
-render();
+/* ---------- 访问口令门（前端遮挡层，非访问控制）---------- */
+const GATE_HASH='15850e057cd5088bca1cee0532b73bd6eadc2321baba39df5c69b399b66cf3bd', GATE_SALT='vvb-gate-2026-12', GATE_KEY='vvb_gate_until';
+async function sha(s){
+ if(typeof crypto!=='undefined'&&crypto.subtle){
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+ }
+ return null;
+}
+async function unlock(){
+ const v=($('gp').value||'').trim();
+ if(!v){$('ge').textContent='请输入口令';return}
+ const h=await sha(GATE_SALT+v);
+ if(!h){$('ge').textContent='当前环境不支持校验，请用现代浏览器';return}
+ if(h!==GATE_HASH){$('ge').textContent='口令不对';return}
+ const until=Date.now()+30*86400000;
+ try{if(typeof localStorage!=='undefined')localStorage.setItem(GATE_KEY,String(until))}catch(x){}
+ openBoard();
+}
+function openBoard(){
+ $('gate').style.display='none';document.body.classList.remove('locked');
+ render();
+}
+async function checkGate(){
+ let until=0;
+ try{if(typeof localStorage!=='undefined')until=Number(localStorage.getItem(GATE_KEY)||0)}catch(x){}
+ if(until&&until>Date.now()){openBoard();return}
+ $('gp').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+ $('gp').focus();
+}
+checkGate();
 </script></body></html>
