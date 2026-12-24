@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>动态分镜复现 · 公开承诺 | Web Coding 知识大赏</title>
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--surface2:#fbfaf7;--ink:#1d2126;--ink2:#454b54;--muted:#8b9099;
+--line:#e8e4dc;--line2:#d8d2c6;--accent:#b2762b;--noir:#2a1b33;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 16px}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:600 17px/1.3 var(--serif)}.brand em{font-style:normal;color:var(--accent)}
+.back{margin-left:auto;font-size:12px;color:var(--accent);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;background:var(--surface)}
+main{max-width:960px;margin:0 auto;padding:18px 16px 64px}
+h2{font:600 20px/1.4 var(--serif);margin:28px 0 10px}
+h3{font:600 15px/1.5 var(--serif);margin:0 0 8px}
+.lead{font:600 25px/1.5 var(--serif);margin:6px 0}
+.hint{color:var(--muted);font-size:12px;line-height:1.7}
+.note{background:var(--surface2);border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--ink2)}
+.good{background:#f3f8f4;border:1px solid #d8e8dc;border-radius:10px;padding:12px 14px;font-size:12.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(30,25,15,.05),0 8px 28px rgba(30,25,15,.04)}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.badge{border:1px solid var(--line2);border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--ink2);background:var(--surface)}
+.badge.on{background:var(--noir);border-color:var(--noir);color:#fff}
+.player{background:#08080b;border-radius:12px;padding:12px}
+.player video{display:block;width:100%;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.shot img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#08080b}
+.shot .c{padding:6px 7px;font-size:10px;line-height:1.5;color:var(--ink2)}
+.shot .c b{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11.5px}
+code{background:var(--surface2);padding:2px 5px;border-radius:4px;font-size:11.5px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32px}
+</style></head><body>
+<header><div class="hrow"><div class="brand">动态分镜复现 <em>· 公开承诺</em></div>
+<a class="back" href="../">← 返回主编台</a></div></header>
+<main>
+<div class="card" style="margin-top:0">
+ <div class="hint">外部参考复现 · 十月Archive · 人性定律 第十一期</div>
+ <div class="lead">静态分镜图，动起来了</div>
+ <div class="hint">25 镜按场景切点走完 60.50 秒。不用文生视频，不用视频模型。</div>
+ <div class="badges"><span class="badge on">Flash 式帧驱动</span><span class="badge on">25 镜 / 60.50s</span>
+ <span class="badge">960×540 / 24fps</span><span class="badge">1452 帧离线烘焙</span><span class="badge">120 BPM 卡点</span></div>
+</div>
+
+<h2>① 动态分镜成片（开声音看）</h2>
+<div class="player"><video controls playsinline preload="metadata" poster="frames/S01.jpg">
+ <source src="gongkai_dynamic_60s.mp4" type="video/mp4">浏览器不支持，可<a href="gongkai_dynamic_60s.mp4" style="color:#f0b840">下载 MP4</a>。
+</video></div>
+<div class="good" style="margin-top:12px"><b>怎么动的</b>：把你发的那张 25 镜总览按 5×5 网格裁成 25 张代表帧，当舞台位图；再挂一套 Flash 式动效层——播放头逐帧前进，关键帧插值出缩放/位移/alpha，遮罩挖洞做区域压暗与揭示，星尘粒子按相位横移，光晕随节拍呼吸，切点给 ≤6 帧短转场。装帧层（左上「人性定律◆第十一期」、右上「十月Archive」）与内嵌字幕<b>常驻不动</b>，动效层不读字幕、不新增一个字。</div>
+<div class="note" style="margin-top:10px"><b>为什么不是文生视频</b>：日历翻页、冷蓝转暖金、大字砸入、星尘浮动、窗格依次亮，本质都是「元件属性插值 + 遮罩 + 图层开关」，Flash 那类活儿。模型不擅长稳定复现逐帧版式；我们离线把 1452 帧算完再烘焙成 H.264，可复现、无随机漂移。<br>
+<span class="hint">音轨是克制的程序化 120 BPM 节拍（只为让卡点可见），不是成品 BGM，可直接替换。原片与分镜拼版为外部参考，不入库。</span></div>
+
+<h2>② 25 镜 · 切点索引</h2>
+<div class="hint" style="margin-bottom:8px">点击任一格看代表帧大图；成片里每格都有各自的动效组合。</div>
+<div class="grid" id="grid"></div>
+
+<h2>③ Flash 原理 ↔ 本次实现</h2>
+<div class="card"><table>
+<tr><th>Flash</th><th>这次</th></tr>
+<tr><td>时间轴 / 播放头</td><td><code>shot_spec.json</code> 25 镜 a–b 切点，24fps 逐帧</td></tr>
+<tr><td>关键帧 + 补间</td><td><code>ease(u)</code> 派生 scale / 位移 / alpha，无 overshoot、无弹跳</td></tr>
+<tr><td>显示列表 / 元件实例</td><td>装帧层、字幕层、动效层、星尘层、转场层互不读写</td></tr>
+<tr><td>图层 / 遮罩 hole</td><td><code>region_mask()</code> 矩形分区，dim 区外压暗、draw 区内描线</td></tr>
+<tr><td>矢量路径 / 描线</td><td><code>draw_region()</code> 区域描边发光，进度驱动</td></tr>
+<tr><td>ActionScript</td><td><code>画面 = f(t)</code> 脚本驱动，离线逐帧算完再 ffmpeg 烘焙</td></tr>
+<tr><td>SWF 实时重绘</td><td>1452 张 PNG → H.264；用「可复现」换掉了「可交互」</td></tr>
+</table></div>
+
+<h2>④ 动效原语与工程</h2>
+<div class="card">
+<div class="hint">规格：<code>references/gongkai-chengno/shot_spec.json</code> · 引擎：<code>pipeline/make_dynamic_storyboard.py</code><br>
+动效种类：<code>pushIn / slowPush / reveal / dim / draw / flow / glowPulse / colorShift / frame</code></div>
+<div class="note" style="margin-top:10px">位图无图层怎么办：按「分镜动效系统-架构设计」Q1 裁决，<b>矩形分区 + 遮罩 hole</b> 框出强调对象，不依赖分层图；局部裁剪层 ≤1.06 倍（Q3），长镜靠句内帧窗与 ≤6 帧短转场防 PPT；三级分层里只开轻/静态两档。</div>
+<div class="good" style="margin-top:10px"><b>下一步可选</b>：把这套引擎接进主编台「素材 → 打板」，由定稿句卡自动生成 <code>emphasis.json</code>；或把宜昌期已落地的 Remotion <code>EmphasisStage</code> 提成公用层，与本引擎共用一份动效规格。</div>
+</div>
+</main>
+<footer>外部参考复现 · 不代表原片 · 画面与音轨由代码生成</footer>
+<script>
+const D=[["S01","0.00–2.30","答应了却一直拖？"],["S02","2.30–5.93","你将要使用："],["S03","5.93–6.83","你将要使用："],["S04","6.83–9.60","熟人借走你相机"],["S05","9.60–11.40","用完这周日一定还!"],["S06","11.40–15.93","私聊一催 全是："],["S07","15.93–18.23","爱荷华做过一次入户实测："],["S08","18.23–19.40","让两批住户 都答应省电"],["S09","19.40–20.50","让两批住户 都答应省电"],["S10","20.50–25.93","匿名答应的 月底一查电表："],["S11","25.93–27.77","说好名字要登报的"],["S12","27.77–29.13","真省下 近三成"],["S13","29.13–35.03","摊到众人面前"],["S14","35.03–36.87","换个做法 他刚答应周日还你"],["S15","36.87–37.53","换个做法 他刚答应周日还你"],["S16","37.53–44.60","对了 你刚说周日把相机还我"],["S17","44.60–47.77","把承诺晒到大伙眼前："],["S18","47.77–49.13","大伙全听见了"],["S19","49.13–49.60","私下承诺靠良心 最容易落空"],["S20","49.60–51.17","再拖就 有借无还"],["S21","51.17–53.20","没翻脸没催"],["S22","53.20–54.37","周日中午他自己送上门"],["S23","54.37–56.87","私下承诺靠良心 最容易落空"],["S24","56.87–58.67","公开承诺靠面子"],["S25","58.67–60.50","公开承诺靠面子 最难赖掉"]];
+document.getElementById('grid').innerHTML=D.map(d=>`<div class="shot"><a href="frames/${d[0]}.jpg" target="_blank"><img loading="lazy" src="frames/${d[0]}.jpg"></a><div class="c"><b>${d[0]}</b> ${d[1]}<br>${d[2]}</div></div>`).join('');
+</script>
+</body></html>
