@@ -1,68 +1,154 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>vibecoding_video · 实时看板</title>
+<title>vibecoding_video · 项目资产台</title>
 <style>
-:root{--bg:#0f1115;--panel:#171a21;--line:#262b35;--fg:#d7dce5;--dim:#8b94a4;--add:#3fb950;--edit:#d29922;--del:#f85149;--acc:#58a6ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",monospace}
-header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
-header h1{font-size:14px;margin:0;font-weight:600}.meta{color:var(--dim);font-size:12px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--add);box-shadow:0 0 8px var(--add)}
-main{display:flex;height:calc(100vh - 46px)}
-#left{width:360px;min-width:250px;border-right:1px solid var(--line);display:flex;flex-direction:column}
-#right{flex:1;display:flex;flex-direction:column;min-width:0}
-.bar{padding:8px 12px;border-bottom:1px solid var(--line);color:var(--dim);font-size:12px;display:flex;justify-content:space-between}
-#ev{height:36%;overflow:auto;padding:6px 10px;font-size:12px;border-bottom:1px solid var(--line)}
-#ev div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.add{color:var(--add)}.edit{color:var(--edit)}.del{color:var(--del)}.t{color:var(--dim)}
-input{width:calc(100% - 24px);margin:8px 12px;background:#0f131b;color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:5px 8px;font:inherit}
-#files{overflow:auto;flex:1;padding:0 8px 8px}
-.f{padding:2px 8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--dim)}
-.f:hover{background:#1d2230;color:#fff}.f.sel{background:#1f3a5f;color:#fff}.f.hot{color:var(--edit)}
-#vtabs{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-button{background:#222836;color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:3px 10px;cursor:pointer;font:inherit}
-button:hover{border-color:var(--acc)}button.on{background:#1f3a5f;border-color:var(--acc)}
-#path{color:var(--acc);font-size:12px;word-break:break-all}
-#view{flex:1;overflow:auto;padding:14px 18px;white-space:pre-wrap;word-break:break-all;font-size:12.5px}
-#view .hint{color:var(--dim)}
+:root{--bg:#0e1014;--panel:#161a21;--panel2:#1b2029;--line:#272d38;--fg:#dfe4ec;--dim:#8892a3;--acc:#58a6ff;--amber:#d29922;--green:#3fb950;--red:#f85149}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--acc);text-decoration:none}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+header h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.3px}
+.meta{color:var(--dim);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+main{display:flex;height:calc(100vh - 47px)}
+/* 左侧项目导航 */
+#nav{width:288px;min-width:230px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--panel)}
+#search{margin:10px 12px;background:#0e121a;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:inherit;width:calc(100% - 24px)}
+#navlist{overflow:auto;flex:1;padding:0 8px 16px}
+.proj{margin-bottom:6px}
+.proj>.ph{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;border-radius:6px;user-select:none}
+.proj>.ph:hover{background:var(--panel2)}
+.ph .pname{font-weight:600;font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{background:#252c38;color:var(--dim);border-radius:10px;padding:1px 7px;font-size:11px}
+.pmeta{padding:0 10px 5px 26px;color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep{padding:5px 10px 5px 26px;cursor:pointer;border-radius:5px;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep:hover{background:var(--panel2);color:var(--fg)}
+.ep.sel{background:#1f3a5f;color:#fff}
+.ep .n{color:var(--amber);font-size:10px;margin-left:5px}
+.navsec{margin-top:14px;padding:8px 10px;color:var(--dim);font-size:11px;letter-spacing:1px;text-transform:uppercase;border-top:1px solid var(--line)}
+/* 右侧内容 */
+#body{flex:1;display:flex;flex-direction:column;min-width:0}
+.crumb{padding:10px 20px;border-bottom:1px solid var(--line);color:var(--dim);font-size:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.crumb b{color:var(--fg);font-size:15px;font-weight:600}
+.tag{background:#222a36;color:var(--dim);border-radius:4px;padding:2px 7px;font-size:11px}
+.tabs{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.tab{padding:10px 16px;cursor:pointer;color:var(--dim);font-size:13px;border-bottom:2px solid transparent;user-select:none}
+.tab:hover{color:var(--fg)}.tab.on{color:var(--acc);border-bottom-color:var(--acc)}
+.tab .cnt{font-size:11px;margin-left:5px;color:var(--dim)}
+#pane{flex:1;overflow:auto;padding:20px 24px 60px}
+.hint{color:var(--dim);font-size:12px}
+h3{font-size:13px;margin:22px 0 10px;color:var(--dim);font-weight:500;letter-spacing:.5px}
+/* 文件切换条 */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:5px 11px;cursor:pointer;font-size:12px;color:var(--dim)}
+.chip:hover{border-color:var(--acc);color:var(--fg)}.chip.on{background:#1f3a5f;border-color:var(--acc);color:#fff}
+pre{background:#11151c;border:1px solid var(--line);border-radius:8px;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font:12.5px/1.75 ui-monospace,SFMono-Regular,Consolas,"PingFang SC",monospace;max-height:62vh;overflow:auto;margin:0}
+pre .add{color:var(--green)}pre .del{color:var(--red)}
+/* 图片网格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in;transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card img{width:100%;display:block;background:#0b0e13}
+.card .cap{padding:8px 11px;color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 信息块 */
+.info{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:6px;padding:12px 16px;margin-bottom:16px;font-size:12.5px}
+.info b{color:var(--amber)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 13px}
+.kv .k{color:var(--dim);font-size:11px}.kv .v{font-size:17px;font-weight:600;margin-top:2px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;z-index:50;align-items:center;justify-content:center;flex-direction:column}
+#lb img{max-width:94vw;max-height:86vh;object-fit:contain}
+#lb .cap{color:var(--dim);font-size:12px;margin-top:12px}
+#lb .close{position:absolute;top:18px;right:24px;color:#fff;font-size:26px;cursor:pointer}
+/* 事件流小面板 */
+#evbox{position:fixed;right:18px;bottom:18px;width:330px;background:var(--panel);border:1px solid var(--line);border-radius:8px;z-index:10;box-shadow:0 8px 30px #0008}
+#evh{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;cursor:pointer;font-size:12px;color:var(--dim)}
+#evl{height:170px;overflow:auto;padding:6px 12px;font-size:11.5px}
+#evl div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#evl.hide{display:none}
 </style></head><body>
-<header><span class="dot" id="live"></span><h1>vibecoding_video · 实时看板</h1>
+<header><span class="dot" id="live"></span><h1>vibecoding_video · 项目资产台</h1>
 <span class="meta" id="meta">连接中…</span><span class="meta" id="clock"></span></header>
 <main>
-<div id="left"><div class="bar"><span>实时变更流</span><span id="evn"></span></div><div id="ev"></div>
-<div class="bar"><span>文件树 · <span id="fc">0</span></span><span id="dirty"></span></div>
-<input id="q" placeholder="过滤路径，如 zhuimi / CODEBUDDY"><div id="files"></div></div>
-<div id="right"><div id="vtabs"><span id="path">未选择文件</span>
-<button id="bContent" class="on" onclick="setMode('content')">内容</button>
-<button id="bDiff" onclick="setMode('diff')">Diff</button></div>
-<div id="view"><span class="hint">左侧点文件查看内容。沙盒里一有改动，事件流和文件内容会自动刷新。</span></div></div>
+<div id="nav"><input id="search" placeholder="搜项目 / 期 / 文件"><div id="navlist"></div></div>
+<div id="body"><div class="crumb" id="crumb">左侧选一期</div>
+<div class="tabs" id="tabs"></div><div id="pane"><span class="hint">加载中…</span></div></div>
 </main>
+<div id="lb"><span class="close" onclick="lbClose()">×</span><img id="lbimg"><div class="cap" id="lbcap"></div></div>
+<div id="evbox"><div id="evh"><span>实时变更流</span><span id="evt">展开</span></div><div id="evl" class="hide"></div></div>
 <script>
-const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-let S={files:[],events:[],content:{},diff:{},v:0}, sel=null, mode='content', seenEvent=0;
-const cacheBust=()=>'?t='+Date.now();
-async function getJSON(f){const r=await fetch(f+cacheBust());if(!r.ok)throw new Error(f+' '+r.status);return r.json()}
-async function full(){S=await getJSON('state.json');paint();}
-async function poll(){try{const p=await getJSON('ping.json');
-  if(p.v!==S.v){await full();}
-  $('live').style.background='var(--add)';$('meta').textContent=`HEAD ${S.head} · ${S.commits} commits · 同步于 ${p.ts} · v${p.v}`;
-}catch(e){$('live').style.background='var(--del)';$('meta').textContent='同步检查失败：'+e.message}}
-function paint(){
-  $('fc').textContent=S.files.length;$('evn').textContent=S.events.length+' 条';
-  $('dirty').innerHTML=S.changed?`<span style="color:var(--edit)">本次会话 ${S.changed} 处变更</span>`:'<span style="color:var(--dim)">暂无改动</span>';
-  const ev=$('ev');ev.innerHTML='';
-  for(const e of S.events.slice(0,300)){const d=document.createElement('div');
-    d.innerHTML=`<span class="t">${esc(e.t)}</span> <span class="${e.kind}">${e.kind==='add'?'+ 新增':e.kind==='edit'?'~ 修改':'- 删除'}</span> ${esc(e.path)}`;ev.appendChild(d)}
-  renderFiles($('q').value);if(sel)show();
+const $=i=>document.getElementById(i), esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let B=null, sel={proj:null,ep:null}, tab='storyboard', chip=0;
+async function getJ(f){const r=await fetch(f+'?t='+Date.now());if(!r.ok)throw Error(f+' '+r.status);return r.json()}
+async function full(){B=await getJ('board.json');renderNav();render();}
+async function poll(){try{const p=await getJ('ping.json');
+  if(!B||p.v!==B.v)await full();
+  $('live').style.background='var(--green)';
+  $('meta').textContent=`HEAD ${B.head} · ${B.commits} commits · ${B.projects.length} 个项目 · 同步 ${B.ts}`;
+  renderEv();
+}catch(e){$('live').style.background='var(--red)';$('meta').textContent='同步检查失败 '+e.message}}
+function renderEv(){const box=$('evl');box.innerHTML='';
+  for(const e of (B.events||[]).slice(0,120)){const d=document.createElement('div');
+    d.innerHTML=`<span style="color:var(--dim)">${esc(e.t)}</span> <span style="color:${e.kind==='add'?'var(--green)':e.kind==='edit'?'var(--amber)':'var(--red)'}">${e.kind==='add'?'+':e.kind==='edit'?'~':'-'}</span> ${esc(e.path)}`;box.appendChild(d)}}
+$('evh').onclick=()=>{$('evl').classList.toggle('hide');$('evt').textContent=$('evl').classList.contains('hide')?'展开':'收起'};
+function renderNav(){const q=($('search').value||'').toLowerCase(),box=$('navlist');box.innerHTML='';
+  for(const p of B.projects){
+    const eps=p.episodes.filter(e=>!q||(p.name+p.id+e.id).toLowerCase().includes(q)||e.scripts.some(s=>s.name.toLowerCase().includes(q)));
+    if(!eps.length&&q&&!(p.name+p.id).toLowerCase().includes(q))continue;
+    const el=document.createElement('div');el.className='proj';
+    el.innerHTML=`<div class="ph"><span class="pname">${esc(p.name)}</span><span class="badge">${p.episodes.length} 期</span></div>
+      <div class="pmeta">${esc(p.id)} · ${esc(p.series||'')} · ${esc(p.template||'')}</div>`;
+    for(const e of eps){const d=document.createElement('div');
+      d.className='ep'+(sel.proj===p.id&&sel.ep===e.id?' sel':'');
+      d.innerHTML=esc(e.id)+`<span class="n">${e.images.length}图</span>`;
+      d.onclick=()=>{sel={proj:p.id,ep:e.id};chip=0;renderNav();render()};el.appendChild(d)}
+    box.appendChild(el);}
+  if(B.standalone.length){const s=document.createElement('div');s.className='navsec';s.textContent='待归档原始稿';box.appendChild(s);
+    for(const st of B.standalone){const d=document.createElement('div');d.className='ep'+(sel.proj==='__out'&&sel.ep===st.id?' sel':'');
+      d.textContent=st.id;d.onclick=()=>{sel={proj:'__out',ep:st.id};chip=0;renderNav();render()};box.appendChild(d)}}
 }
-function renderFiles(q){const box=$('files');box.innerHTML='';q=(q||'').toLowerCase();const hot=new Set(S.events.map(e=>e.path));
-  for(const p of S.files){if(q&&!p.toLowerCase().includes(q))continue;const d=document.createElement('div');
-    d.className='f'+(hot.has(p)?' hot':'')+(sel===p?' sel':'');d.textContent=p;d.title=p;
-    d.onclick=()=>{sel=p;$('path').textContent=p;renderFiles(q);show()};box.appendChild(d)}}
-function setMode(m){mode=m;$('bContent').classList.toggle('on',m==='content');$('bDiff').classList.toggle('on',m==='diff');show()}
-function show(){if(!sel)return;const v=$('view');
-  if(mode==='diff'){const d=S.diff[sel];v.innerHTML=d?esc(d).replace(/^(\+.*)$/gm,'<span style="color:var(--add)">$1</span>').replace(/^(-.*)$/gm,'<span style="color:var(--del)">$1</span>'):'<span class="hint">（与 HEAD 无差异，或该文件未纳入 diff 快照）</span>';return}
-  const c=S.content[sel];v.textContent=c!==undefined?c:'（该文件未内嵌进同步快照；需要时让我单独贴出）';}
-$('q').oninput=e=>renderFiles(e.target.value);
+function cur(){
+  if(sel.proj==='__out')return {kind:'out',p:null,e:B.standalone.find(x=>x.id===sel.ep)};
+  const p=B.projects.find(x=>x.id===sel.proj);return {kind:'ep',p,e:p&&p.episodes.find(x=>x.id===sel.ep)};
+}
+function render(){const c=cur();if(!c.e){$('crumb').textContent='左侧选一期';$('tabs').innerHTML='';$('pane').innerHTML='<span class="hint">按项目分组。点左侧某一期，查看该期的口播稿 / 分镜 / 视频资料。</span>';return}
+  const e=c.e;
+  $('crumb').innerHTML=c.kind==='out'?`<b>${esc(e.id)}</b><span class="tag">output/ 待归档</span>`:
+    `<b>${esc(c.p.name)}</b><span class="tag">${esc(c.p.series||'')}</span><span>/</span><b>${esc(e.id)}</b><span class="tag">${esc(c.p.template)}</span><span class="tag">${esc(e.path)}</span>`;
+  if(c.kind==='out'){tabs=[['script','口播稿',e.scripts.length]];tab='script'}
+  else tabs=[['storyboard','分镜',e.images.length+' 图'],['script','口播稿',e.scripts.length],['video','视频',e.videoDocs.length?e.videoDocs.length+' 资料':'—'],['overview','概览','']];
+  $('tabs').innerHTML=tabs.map(([k,n,cnt])=>`<div class="tab${tab===k?' on':''}" onclick="setTab('${k}')">${n}${cnt!==''?`<span class="cnt">${cnt}</span>`:''}</div>`).join('');
+  const fn={storyboard:paneStory,script:paneScript,video:paneVideo,overview:paneOverview}[tab];
+  $('pane').innerHTML=fn?fn(c,e):'<span class="hint">无内容</span>';
+  bindChips(c,e);
+}
+function setTab(t){tab=t;chip=0;render()}
+function bindChips(c,e){document.querySelectorAll('.chip').forEach(el=>el.onclick=()=>{chip=+el.dataset.i;render()})}
+function chips(items,label){if(!items.length)return '';
+  return `<div class="chips">${items.map((x,i)=>`<div class="chip${i===chip?' on':''}" data-i="${i}" title="${esc(x.path)}">${esc(x.name)}</div>`).join('')}</div>`}
+function textBlock(x){if(!x)return '<span class="hint">未选中文件</span>';
+  if(x.text==null)return `<pre>（文件较大或未内嵌，仅路径：${esc(x.path)}）</pre>`;
+  return `<pre>${esc(x.text)}</pre>`}
+function paneStory(c,e){if(!e.images||!e.images.length)return '<span class="hint">该期没有已推送的分镜图。</span>';
+  return (e.storyVersions&&e.storyVersions.length?`<div class="info">分镜版本：<b>${e.storyVersions.map(esc).join(' · ')}</b>　当前展示最新版的拼版与成片抽帧（每期精选最多 8 张）。</div>`:'')+
+    `<div class="grid">${e.images.map(im=>`<div class="card" onclick="lb('${esc(im.url)}','${esc(im.caption)}')"><img loading="lazy" src="${esc(im.url)}"><div class="cap" title="${esc(im.path)}">${esc(im.caption)}</div></div>`).join('')}</div>`+
+    (e.storyDocs&&e.storyDocs.length?`<h3>分镜索引 / 卡片计划</h3>${chips(e.storyDocs,'')}${textBlock(e.storyDocs[chip])}`:'')}
+function paneScript(c,e){const it=e.scripts||[];if(!it.length)return '<span class="hint">该期没有口播稿文件。</span>';
+  return chips(it,'')+textBlock(it[chip]);}
+function paneVideo(c,e){const docs=e.videoDocs||[];
+  const imgs=(e.images||[]).filter(x=>/抽帧|拼版|contact|mp4/.test(x.caption+x.url));
+  return `<div class="info"><b>成片 MP4 与配音 WAV 不在仓库里。</b> 验收报告引用的样片、口播音频、字幕 SRT 都是本机路径（<code>D:\\今日头条\\...</code> / <code>C:\\Users\\HUAWEI\\Downloads\\...</code>）。这里能看的是成片抽帧、3×3 拼版、渲染入参与验收记录。</div>`+
+    (imgs.length?`<h3>成片抽帧 / 拼版</h3><div class="grid">${imgs.map(im=>`<div class="card" onclick="lb('${esc(im.url)}','${esc(im.caption)}')"><img loading="lazy" src="${esc(im.url)}"><div class="cap">${esc(im.caption)}</div></div>`).join('')}</div>`:'')+
+    (docs.length?`<h3>渲染入参 / 验收记录</h3>${chips(docs,'')}${textBlock(docs[chip])}`:'<span class="hint">无验收记录。</span>');}
+function paneOverview(c,e){const k=e.counts||{};
+  return `<div class="kv">${Object.entries(k).map(([a,b])=>`<div><div class="k">${esc(a)}</div><div class="v">${b}</div></div>`).join('')}</div>`+
+    `<h3>项目约束</h3><div class="info">${esc(c.p.note||'（无 note）')}</div>`+
+    `<h3>期路径</h3><pre>${esc(e.path)}\n\n分镜版本：${(e.storyVersions||[]).join(', ')||'—'}\n口播稿文件：${(e.scripts||[]).map(s=>s.name).join(', ')||'—'}</pre>`;
+function lb(url,cap){$('lbimg').src=url;$('lbcap').textContent=cap;$('lb').style.display='flex'}
+function lbClose(){$('lb').style.display='none'}
+$('lb').onclick=ev=>{if(ev.target.id==='lb')lbClose()};
+document.onkeydown=ev=>{if(ev.key==='Escape')lbClose()};
+$('search').oninput=renderNav;
 setInterval(()=>{$('clock').textContent=new Date().toLocaleTimeString('zh-CN',{hour12:false})},1000);
 full();setInterval(poll,4000);
 </script></body></html>
