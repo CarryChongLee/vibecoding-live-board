@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>S01 双引擎复刻对比 | Web Coding 知识大赏</title>
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--surface2:#fbfaf7;--ink:#1d2126;--ink2:#454b54;--muted:#8b9099;
+--line:#e8e4dc;--line2:#d8d2c6;--accent:#b2762b;--noir:#2a1b33;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 16px}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:600 17px/1.3 var(--serif)}.brand em{font-style:normal;color:var(--accent)}
+.back{margin-left:auto;font-size:12px;color:var(--accent);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;background:var(--surface)}
+main{max-width:960px;margin:0 auto;padding:18px 16px 64px}
+h2{font:600 20px/1.4 var(--serif);margin:28px 0 10px}
+.lead{font:600 25px/1.5 var(--serif);margin:6px 0}
+.hint{color:var(--muted);font-size:12px;line-height:1.7}
+.note{background:var(--surface2);border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--ink2)}
+.good{background:#f3f8f4;border:1px solid #d8e8dc;border-radius:10px;padding:12px 14px;font-size:12.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(30,25,15,.05),0 8px 28px rgba(30,25,15,.04)}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.badge{border:1px solid var(--line2);border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--ink2);background:var(--surface)}
+.badge.on{background:var(--noir);border-color:var(--noir);color:#fff}
+.player{background:#08080b;border-radius:12px;padding:12px}
+.player video{display:block;width:100%;border-radius:8px}
+.cap{font:600 13px/1.5 var(--serif);margin:0 0 8px}
+.cap span{color:var(--accent);font:400 11px var(--sans)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11.5px}
+td b{color:var(--accent)}
+code{background:var(--surface2);padding:2px 5px;border-radius:4px;font-size:11.5px}
+pre{background:var(--noir);color:#eae4d8;border-radius:10px;padding:14px;overflow-x:auto;font-size:11.5px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32px}
+img.sheet{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+</style></head><body>
+<header><div class="hrow"><div class="brand">S01 双引擎复刻对比 <em>· 同一条关键帧曲线</em></div>
+<a class="back" href="../">← 动态分镜页</a></div></header>
+<main>
+<div class="card" style="margin-top:0">
+ <div class="hint">外部参考复现 · 0.000–2.300s / 30fps / 69 帧 · 开声音看</div>
+ <div class="lead">同一个 S01，两种合成器</div>
+ <div class="hint">两套引擎共用<b>完全相同的 17 张 sprite</b>与<b>同一条 23 点实测关键帧曲线</b>（<code>s01_person_track.json</code>），音轨也逐字节一致。唯一变量：谁来把图层合成成帧。</div>
+ <div class="badges"><span class="badge on">PIL 逐像素</span><span class="badge on">Blender 3.0.1 EEVEE</span>
+ <span class="badge">20 Object / 11 Collection</span><span class="badge">40 F-Curve / 757 关键帧</span><span class="badge">Xvfb 无头</span></div>
+</div>
+
+<h2>① 并排成片（同源音轨）</h2>
+<div class="duo">
+ <div><div class="cap">A · numpy / PIL 逐像素 <span>pipeline/make_s01_full_replica.py</span></div>
+  <div class="player"><video controls playsinline preload="metadata">
+   <source src="s01_full_replica_2s.mp4" type="video/mp4"><a href="s01_full_replica_2s.mp4" style="color:#f0b840">下载 A</a>。
+  </video></div>
+  <div class="hint" style="margin-top:6px">手工 <code>heal()</code> 补背景 + 软边 alpha 贴回；Python 里线性插值出位移，逐帧 PIL 画完再 ffmpeg 烘焙。</div>
+ </div>
+ <div><div class="cap">B · Blender / Object + F-Curve <span>pipeline/make_s01_blender.py</span></div>
+  <div class="player"><video controls playsinline preload="metadata">
+   <source src="s01_blender_replica_2s.mp4" type="video/mp4"><a href="s01_blender_replica_2s.mp4" style="color:#f0b840">下载 B</a>。
+  </video></div>
+  <div class="hint" style="margin-top:6px">Collection 即图层、Object 即元件、<code>keyframe_insert()</code> 即补间；正交相机 + EEVEE 8 samples 渲序列。</div>
+ </div>
+</div>
+
+<h2>② 逐帧对照（8 个时间点 × 原帧 / A / B）</h2>
+<a href="s01_engine_compare.png" target="_blank"><img class="sheet" src="s01_engine_compare.png"></a>
+<div class="hint" style="margin-top:6px">↑ 每组自上而下：<b>原帧</b> → <b>numpy / PIL</b> → <b>Blender / Object + F-Curve</b>（点击放大）。抽取的是 23 个实测时间点里的 0.0 / 0.3 / 0.6 / 0.9 / 1.2 / 1.5 / 1.8 / 2.1 秒。</div>
+
+<h2>③ 量化对比</h2>
+<div class="card" style="padding:6px 16px">
+<table>
+<tr><th>指标</th><th>原片</th><th>A · numpy</th><th>B · Blender</th><th>说明</th></tr>
+<tr><td>头部质心 x 相关</td><td>—</td><td><b>0.973</b></td><td>0.944</td><td>0.4s 周期锯齿是否同相</td></tr>
+<tr><td>头 x 峰峰值</td><td>3.00 px</td><td>2.22 px</td><td>1.79 px</td><td>Blender 位移被贴图插值再削一层</td></tr>
+<tr><td>暗像素数相关</td><td>—</td><td><b>0.969</b></td><td>0.944</td><td>周期微动幅度一致性</td></tr>
+<tr><td>累计差图相关</td><td>—</td><td>0.442</td><td><b>0.484</b></td><td>「哪里在动」的空间分布</td></tr>
+<tr><td>平均绝对差（对原帧）</td><td>—</td><td><b>7.65</b></td><td>10.18</td><td>整体像素还原度，越低越像</td></tr>
+<tr><td>建场 / 渲染耗时</td><td>—</td><td>≈ 秒级</td><td>11.5s / 37.1s</td><td>B 共 48.7s，0.531s/帧</td></tr>
+<tr><td>可编辑性</td><td>—</td><td>改 Python 重渲</td><td><b>.blend 时间轴可直接改</b></td><td>曲线、图层、相机都是原生对象</td></tr>
+</table></div>
+<div class="good" style="margin-top:12px"><b>结论：数值上 A 略胜，工程上 B 明显更值。</b>A 赢在「像素级贴合」——它就是在像素数组上直接算，没有二次采样；B 的贴图要经 UV 采样 + EEVEE 光栅化 + Lanczos 缩放，位移幅度被削掉约 20%（峰峰 1.79 vs 2.22），整体偏亮（平均绝对差 10.18 vs 7.65）。但 B 的<b>累计差图相关反而更高（0.484 vs 0.442）</b>，说明「哪些区域在动」它复现得更准，而且这些差距都是<b>可调参数</b>：采样插值、色彩管理、位移标定系数，不需要重写引擎。</div>
+
+<h2>④ Blender 版到底换掉了什么</h2>
+<div class="note">
+上一版为绕开「位图无图层」手工造的四个土办法，在 Blender 里全是原生能力：
+<br>· <code>heal()</code> 局部模糊补背景 → <b>独立 Object，本来就不在同一张图上</b>
+<br>· 软边羽化 alpha + 2.4 倍位移补偿 → <b>Image Texture 的 Alpha 属性，无羽化损耗</b>
+<br>· tiles 内侧不羽化消暗缝 → <b>不存在拼接，每个便签是自己的 plane</b>
+<br>· Python 里手算 <code>画面 = f(t)</code> → <b><code>keyframe_insert()</code> F-Curve，LINEAR 保锯齿、CONSTANT 管状态帧</b>
+<br><br>20 Object / 11 Collection / 40 F-Curve / 757 关键帧，全部由 <code>scene_spec.json + s01_person_track.json</code> 生成，无随机、无时钟、无灯光、无 Cycles、无物理模拟。
+</div>
+
+<h2>⑤ 自己复跑</h2>
+<pre>cd /data/workspace/vibecoding_video
+python3 pipeline/make_s01_blender_assets.py     # 导出 17 张 sprite + scene_spec.json
+xvfb-run -a -s "-screen 0 1280x720x24" blender -b -P pipeline/make_s01_blender.py
+python3 pipeline/make_s01_full_replica.py       # A 版
+python3 pipeline/s01_compare_engines.py         # 拼版 + 指标 JSON
+ffmpeg -y -i out/s01_blender/_silent.mp4 -i out/s01_blender/_audio.wav \
+  -c:v copy -c:a aac -shortest out/s01_blender_replica_2s.mp4</pre>
+<div class="hint" style="margin-top:8px">Blender 3.0.1（jammy 便携解包）/ 内置 Python 3.10.12 / <code>WenQuanYi Micro Hei</code> 中文字体可用 / VSE 与 FFMPEG 输出通道已实测可用，此次为公平对比两版统一走 ffmpeg 混音。</div>
+
+<div class="note" style="margin-top:16px"><b>边界</b>：这是<b>规律级复刻</b>，两版都不是像素级还原。B 版当前用 EEVEE 的 <code>Standard</code> 色彩管理回退（便携安装缺 OCIO 配置），与 PIL 的线性合成有色差；日历撕页透视形变、运动模糊、粒子密度、字幕交叉过渡仍缺。另外 25 镜成片 <code>gongkai_dynamic_60s.mp4</code> 仍是区域块近似版，本次只验证 S01 单镜。</div>
+</main>
+<footer>Web Coding 知识大赏 · 主编台流水线 · 引擎对比样本</footer>
+</body></html>
