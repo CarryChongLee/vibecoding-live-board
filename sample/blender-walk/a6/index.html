@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视觉自检与取景修正 · 主编台</title>
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--ink:#1d2126;--ink2:#454b54;--muted:#8b8578;--line:#e6e0d4;--accent:#b2762b;--accent-soft:#f6ecd9;--warn:#b0543f;--serif:"Songti SC","STSong","SimSun",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--r:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;padding:14px 28px}.brand{font:600 19px/1.2 var(--serif)}.brand em{font-style:normal;color:var(--accent)}
+.back{margin-left:auto;color:var(--accent);text-decoration:none;font-size:12.5px}
+main{max-width:1180px;padding:26px 28px 80px}
+h2{font:600 16px/1.4 var(--sans);letter-spacing:1px;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+h2:after{content:'';flex:1;height:1px;background:var(--line)}h2:first-child{margin-top:0}
+.lead{font:400 22px/1.55 var(--serif);margin:0 0 18px}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:13px 16px;font-size:12.8px;color:#5c4a30;border-radius:0 var(--r) var(--r) 0;margin:14px 0}
+.bad{background:#f8eeeb;border-left:3px solid var(--warn);padding:13px 16px;font-size:12.8px;color:#6d3628;border-radius:0 var(--r) var(--r) 0;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:0 1px 3px rgba(30,25,15,.05)}
+video{width:100%;max-width:860px;border-radius:var(--r);display:block;background:#120e1c}
+img{width:100%;border-radius:var(--r);display:block;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px;background:var(--surface)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:600;background:#fbfaf7}
+td b{color:var(--accent)}.ok{color:#3d7a58}.no{color:var(--warn)}
+pre{background:#fbfaf7;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font:11.5px/1.8 ui-monospace,Consolas,monospace;overflow-x:auto;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kpi .k{font-size:11px;color:var(--muted)}.kpi .v{font:600 22px/1.3 var(--sans);margin-top:4px}.kpi .s{font-size:11px;color:var(--muted);margin-top:3px}
+.small{font-size:11.8px;color:var(--muted);margin-top:8px}
+ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}
+@media(max-width:640px){.hrow{padding:12px 16px}main{padding:18px 16px 60px}.lead{font-size:19px}}
+</style></head><body>
+<header><div class="hrow"><div class="brand">视觉自检 <em>· 取景与照明修正</em></div><a class="back" href="../">← 骨骼动画</a></div></header>
+<main>
+<h2>先认账</h2>
+<p class="lead">之前没有真的自检画面。</p>
+<div class="bad"><b>我做的是数值自检，不是视觉自检。</b>上一轮交付前跑过：帧数 120、同帧平均绝对差 0.47/255、JS 语法、Pages <code>built</code>——这些证明「预览档和精修档数值接近」，<b>不证明画面能看</b>。我把前者当成后者用了，而且从没打开过一张渲染帧去看。结果 v3 本身的坏画面被双档一致地复刻、还写进了交付页的「画面几乎没变」。</div>
+<div class="note">这轮补上：<b>先逐帧目视 → 定位问题 → 改取景与照明 → 再跑全片 → 用脚本做像素级回归闸门</b>。下面每一项都有可复跑的脚本与数据。</div>
+
+<h2>逐帧目视查出的四个问题</h2>
+<div class="card"><ul>
+<li><b>相机看的是侧后方</b>：角色正面朝 −Y（眼点 y=−.152、鼻尖 −.170），而 v3 相机在 (4.30, −2.70, 1.98)，x 远大于 |y| ≈ 正侧面。所以只能看到侧脸边缘两个白点，像「后脑勺长眼睛」。</li>
+<li><b>正面的琥珀件读成背后贴金条</b>：门襟、胸袋、翻领都在 −Y 正面，侧后方机位下被身体挡住，只剩几根竖条和小方块贴在可见轮廓上。</li>
+<li><b>暖光把哑光黑烧成棕灰</b>：4 盏灯共 1935 能量 + 世界背景 .50 + 14m 大地面，A6 契约的「哑光黑 + 深梅紫阴影 + 琥珀照明」变成一片棕糊糊，Fresnel 琥珀描边被淹没。我在诊断里把「暗部偏暖棕」写成边界，却没意识到已经严重到毁掉气质。</li>
+<li><b>构图偏小偏左</b>：人物占画面左侧约 1/3，大量空白地面与天空。</li>
+</ul></div>
+
+<h2>修正后的成片 · 4.0s / 30fps / 带音轨</h2>
+<div class="card"><video controls src="walk_a6_4s.mp4"></video>
+<div class="small">3/4 正面的全身入画；A6 哑光黑 + 深梅紫阴影 + 琥珀轮廓与细节件。音轨与 v1/v2/v3 逐字节相同（75 BPM 程序化节拍）。渲染 EEVEE 8 samples / 720×405，全片 261.3s（2.145s/帧）。</div></div>
+
+<h2>修前 / 修后同帧对照</h2>
+<div class="card"><img src="before_after_compare.png" alt="8 个时间点：上排修前 v3，下排修后 a6"></div>
+<div class="small">上排 v3 原取景，下排 a6 修正取景；同一帧号、同一骨架与动作，只改相机、焦距、灯光能量、世界背景与地面。</div>
+
+<h2>视觉自检闸门 · 旧档挂 3 项 / 新档 5 项全过</h2>
+<div class="grid">
+<div class="kpi"><div class="k">检查帧数</div><div class="v">8</div><div class="s">f1/7/13/25/55/73/91/109，覆盖走路·站稳·抬手</div></div>
+<div class="kpi"><div class="k">修前 v3</div><div class="v no">2 / 5</div><div class="s">挂：高光块数、暗调占比、暖棕区上边界</div></div>
+<div class="kpi"><div class="k">修后 a6</div><div class="v ok">5 / 5</div><div class="s">返回 0，未过返回 2</div></div>
+</div>
+<table style="margin-top:14px"><thead><tr><th>断言</th><th>v3 原档</th><th>a6 修正档</th></tr></thead><tbody>
+<tr><td>非眨眼帧恰好 2 个白色高光块（两只眼点，无穿帮亮点）</td><td class="no">✕ 中位数 4</td><td class="ok">✓ 2</td></tr>
+<tr><td>两眼同一水平线（正脸，不是侧脸）</td><td class="ok">✓ 0.024</td><td class="ok">✓ 0.000</td></tr>
+<tr><td>眼点居中 0.40~0.60</td><td class="ok">✓ 0.460</td><td class="ok">✓ 0.491</td></tr>
+<tr><td>暗调占比 ≥0.85</td><td class="no">✕ 0.517</td><td class="ok">✓ 0.990</td></tr>
+<tr><td>上方 ≥15% 是暗紫天空（不是棕地面糊满全屏）</td><td class="no">✕ 0.080</td><td class="ok">✓ 0.210</td></tr>
+</tbody></table>
+<div class="card" style="margin-top:14px"><img src="visual_check_compare.png" alt="四项指标修前修后对照"></div>
+<div class="small">阈值由「v3 坏画面 / a6 目视确认画面」两档标定，是<b>回归闸门</b>而非通用审美裁判：以后重渲只要取景或照明被改坏，指标会掉出区间、脚本返回非零。逐帧数据落 <code>visual_check/visual_check.json</code>，拼版落 <code>visual_check/visual_check_sheet.png</code>。</div>
+
+<h2>自检拼版与 20 帧关键帧</h2>
+<div class="card"><img src="visual_check_sheet.png" alt="8 帧自检拼版"></div>
+<div class="card" style="margin-top:12px"><img src="a6_contact.png" alt="20 帧关键帧拼版"></div>
+
+<h2>复跑命令（自检是流水线的一步，不是事后补动作）</h2>
+<pre>cd /data/workspace/vibecoding_video
+cp /data/workspace/bin_blender /usr/local/bin/blender &amp;&amp; chmod +x /usr/local/bin/blender
+
+# ① 修正档全片（--preset a6 固化了取景/照明/地面参数）
+xvfb-run -a -s "-screen 0 1280x720x24" blender -b -P pipeline/make_blender_walk_render.py -- \
+    --preset a6 --samples 8 --pct 75 --frames 120 --out out/blender_walk_a6
+
+# ② 视觉自检（不通过返回 2，应阻断交付）
+python3 pipeline/check_render_frames.py --frames out/blender_walk_a6/frames --label 'a6 修正档'
+
+# ③ 出成片 / 修前后对照 / 指标图
+python3 pipeline/make_a6_delivery.py
+
+# 对照：旧档应挂 3 项
+python3 pipeline/check_render_frames.py --frames out/blender_walk_v3/frames --no-fail</pre>
+<div class="small">取景旋钮也单独可调：<code>--cam-x/--cam-y/--cam-z --lens --light-scale --bg-strength --floor-size --floor-scale</code>；<code>--preset v3</code> 保持原值，已交付产物可复现。试片阶段用 <code>--frames 1</code> 或 <code>8</code> 先看画面再跑全片，这次就是这么定位到「镜头太近裁头裁脚」的。</div>
+
+<h2>仍未解决（不硬吹）</h2>
+<div class="card"><ul>
+<li>抬手段那只胳膊仍像一根棍子，末端手掌/手指造型读不出来；无手指动画、无口型同步、无布料物理。</li>
+<li>眨眼是 Cream 材质发光明灭，不是眼皮几何；发型是低面数楔块，不是头发丝。</li>
+<li>缺 OCIO 回退 <code>Standard</code>，身体仍略偏暖棕黑；琥珀件在弱光下比 A6 官方分层全彩插画暗一档。</li>
+<li>音轨是程序化电子节拍，不是成品 BGM；离线烘焙 PNG 再 ffmpeg 混流，非实时播放器。</li>
+<li>自检闸门覆盖取景/照明/构图这层，<b>不覆盖动作美学与造型细节</b>——那部分仍需人眼看拼版。</li>
+</ul></div>
+</main></body></html>
