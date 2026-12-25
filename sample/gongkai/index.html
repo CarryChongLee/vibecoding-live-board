@@ -76,7 +76,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <div class="note" style="margin-top:10px"><b>边界</b>：规律级复刻，非像素级还原。累计差图相关仅 0.442——字幕交叉过渡、台灯光晕真实渐变、日历撕页透视形变、软边抠像残影都还有差距。上方 60.5s 的 25 镜成片仍是区域块近似版。</div>
 </div>
 
-<h2>④ Flash 原理 ↔ 本次实现</h2>
+<h2>④ 引擎对比 · numpy vs Blender ◈</h2>
+<div class="card">
+<div class="good"><b>同一个 S01，两种合成器</b>：把上面这套语法搬进了刚装好的 Blender 3.0.1。两版共用<b>完全相同的 17 张 sprite</b>、同一条 <code>s01_person_track.json</code> 23 点关键帧曲线、同一条音轨，唯一变量是谁来合成帧。Blender 版是 20 Object / 11 Collection / 40 F-Curve / 757 关键帧，<code>xvfb-run</code> 无头 + EEVEE 8 samples 渲 70 帧共 48.7s。</div>
+<div class="hint" style="margin-top:8px">量化：头部质心 x 相关 <b>numpy 0.973 / Blender 0.944</b>；累计差图相关 <b>numpy 0.442 / Blender 0.484</b>；平均绝对差 7.65 / 10.18。数值上 numpy 略贴原片，但 Blender 的「哪里在动」分布更准，且图层/曲线/相机全是可编辑原生对象。</div>
+<div style="margin-top:12px"><a href="s01/compare.html" style="display:inline-block;background:var(--noir);color:#fff;border-radius:999px;padding:10px 20px;font-size:13px;text-decoration:none">打开双引擎对比页 →</a></div>
+<div class="hint" style="margin-top:8px">含两版并排视频、8 时间点三行拼版（原帧 / numpy / Blender）、指标表、复跑命令。</div>
+</div>
+
+<h2>⑤ Flash 原理 ↔ 本次实现</h2>
 <div class="card"><table>
 <tr><th>Flash</th><th>这次</th></tr>
 <tr><td>时间轴 / 播放头</td><td><code>shot_spec.json</code> 25 镜 a–b 切点，24fps 逐帧</td></tr>
@@ -89,7 +97,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <tr><td>SWF 实时重绘</td><td>1452 张 PNG → H.264；用「可复现」换掉了「可交互」</td></tr>
 </table></div>
 
-<h2>⑤ 动效原语与工程</h2>
+<h2>⑥ 动效原语与工程</h2>
 <div class="card">
 <div class="hint">规格：<code>references/gongkai-chengno/shot_spec.json</code> · 引擎：<code>pipeline/make_dynamic_storyboard.py</code><br>
 对象种类：<code>sway / bob / drift / fall / flip / glow / orbit / reveal</code> · 舞台动效：<code>pushIn / slowPush / reveal / dim / draw / flow / glowPulse / colorShift / frame</code></div>
