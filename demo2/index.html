@@ -321,7 +321,8 @@ function fileText(f){
   '注意：close_1500.amt_total 23738.83 为指数成交额之和回退值，作废；写稿用 12264.97 亿（1.23 万亿）。'].join('\n');}
  if(f.includes('brief_20261225'))return '简报（降级版）\n状态 degraded：情绪缺测、akshare 模块缺失、ma_sh 空、成交额回退值作废。\n详见写稿输入 Tab 的口径警告与消息面分组。';
  if(f.includes('sentiment_20261225'))return 'status: unavailable\n情绪采集需 Windows + Edge CDP 9222；top_quotes 留空，不编股民原话。';
- if(f.includes('script_20261224'))return D.script24.cards.map(c=>`[${c.cue}] (${c.emotion}) "${c.text}"`).join('\n');
+ if(f.includes('script_20261225'))return (D.scriptByEpisode&&D.scriptByEpisode['20261225_recap']||{}).promptText||null;
+ if(f.includes('script_20261224'))return (D.scriptByEpisode&&D.scriptByEpisode['20261224_recap']||{}).promptText||null;
  if(f.includes('brief_20261224'))return '简报（降级版）\n状态 degraded：情绪缺测、盘面明细部分缺、成交额回退值作废。\n详见写稿输入 Tab 的口径警告与消息面分组。';
  if(f.includes('sentiment_20261224'))return 'status: unavailable\n情绪采集需 Windows + Edge CDP 9222；top_quotes 留空，不编股民原话。';
  if(f.includes('close_20261224'))return ['date: 20261224','price_scope: full_day_with_after_hours_pricing',
