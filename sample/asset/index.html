@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>现成资产库接入 · 主编台</title>
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--ink:#1d2126;--ink2:#454b54;--muted:#8b8578;--line:#e6e0d4;--accent:#b2762b;--accent-soft:#f6ecd9;--warn:#b0543f;--ok:#3d7a58;--serif:"Songti SC","STSong","SimSun",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--r:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;padding:14px 28px}.brand{font:600 19px/1.2 var(--serif)}.brand em{font-style:normal;color:var(--accent)}
+.back{margin-left:auto;color:var(--accent);text-decoration:none;font-size:12.5px}
+main{max-width:1180px;padding:26px 28px 80px}
+h2{font:600 16px/1.4 var(--sans);letter-spacing:1px;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+h2:after{content:'';flex:1;height:1px;background:var(--line)}h2:first-child{margin-top:0}
+.lead{font:400 22px/1.55 var(--serif);margin:0 0 18px}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:13px 16px;font-size:12.8px;color:#5c4a30;border-radius:0 var(--r) var(--r) 0;margin:14px 0}
+.bad{background:#f8eeeb;border-left:3px solid var(--warn);padding:13px 16px;font-size:12.8px;color:#6d3628;border-radius:0 var(--r) var(--r) 0;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:0 1px 3px rgba(30,25,15,.05)}
+video{width:100%;max-width:860px;border-radius:var(--r);display:block;background:#120e1c}
+img{width:100%;border-radius:var(--r);display:block;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--surface)}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.6px;color:var(--muted);font-weight:600;background:#fbfaf7}
+td b{color:var(--accent)}.ok{color:var(--ok)}.no{color:var(--warn)}
+pre{background:#fbfaf7;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font:11.5px/1.8 ui-monospace,Consolas,monospace;overflow-x:auto;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kpi .k{font-size:11px;color:var(--muted)}.kpi .v{font:600 22px/1.3 var(--sans);margin-top:4px}.kpi .s{font-size:11px;color:var(--muted);margin-top:3px}
+.small{font-size:11.8px;color:var(--muted);margin-top:8px}
+ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}
+code{background:#f0ece2;padding:1px 5px;border-radius:4px;font-size:12px}
+@media(max-width:640px){.hrow{padding:12px 16px}main{padding:18px 16px 60px}.lead{font-size:19px}table{font-size:11.5px}}
+</style></head><body>
+<header><div class="hrow"><div class="brand">现成资产库 <em>· 不再自己捏角色</em></div><a class="back" href="../">← 主编台</a></div></header>
+<main>
+<h2>结论</h2>
+<p class="lead">有现成的，而且已经接进流水线跑通了一个。</p>
+<div class="note"><b>Blender 3.0 起自带 Asset Browser（资产浏览器）</b>，但它只是「注册一个目录/在线库、扫描索引、拖进来用」的管理机制，<b>本身不带角色库</b>。内容得靠官方开源电影资产、官方扩展平台，或者第三方 CC0 库。<br>
+更关键的是：换资产在技术上已经不是问题——<code>--asset</code> 指到任意 GLB 就能跑。剩下的真问题是<b>选一个气质对的角色</b>和<b>重新标定视觉自检阈值</b>。</div>
+
+<h2>已跑通 demo · 现成 GLB 的走路动画（2.0s / 24fps）</h2>
+<div class="card"><video controls src="asset_cesiumman_2s.mp4"></video>
+<div class="small">几何、19 骨骼蒙皮、48 帧 walk Action、PBR 贴图<b>全部来自 GLB 文件</b>，本工程没写任何 F-Curve；只按 bbox 归一化缩放并套用已标定的 a6 取景/照明。音轨沿用同源 75 BPM 程序化节拍裁到 2s。</div></div>
+<div class="grid" style="margin-top:14px">
+<div class="kpi"><div class="k">资产</div><div class="v">438 KB</div><div class="s">CesiumMan.glb · CC BY 4.0 © 2017 Cesium</div></div>
+<div class="kpi"><div class="k">导入结果</div><div class="v">19 骨骼</div><div class="s">1 Action / 190 F-Curve / 3273 顶点 / 1024² 贴图 / 无扩展</div></div>
+<div class="kpi"><div class="k">渲染</div><div class="v">194.6s</div><div class="s">48 帧 / 960×540 / EEVEE 8 / 4.055s 每帧</div></div>
+<div class="kpi"><div class="k">帧差验证</div><div class="v">1.647</div><div class="s">11 对抽样帧平均绝对差 → 动作确实在播放</div></div>
+</div>
+<div class="card" style="margin-top:14px"><img src="asset_contact.png" alt="8 帧动作拼版，覆盖 0–48 完整 walk cycle"></div>
+<div class="small">逐帧目视过 f0000 / f0012 / f0036：暗紫底、地平线、全身入画居中、贴图清晰、关节平滑、姿态各不相同。这次是先目视再交付。</div>
+
+<h2>手搓 vs 现成资产</h2>
+<div class="card"><img src="handmade_vs_asset.png" alt="手搓 v3/a6 角色与现成 GLB 角色并排"></div>
+<div class="note">现成资产在<b>贴图、头身比例、关节平滑度、动作库</b>四项上明显更好，而且不用写 500 行造型脚本。代价是风格不由我们定，且授权要逐条核对。</div>
+
+<h2>资产库清单（按我们的场景挑）</h2>
+<table><thead><tr><th>库</th><th>内容</th><th>授权</th><th>格式</th><th>沙盒</th><th>适配度 / 坑</th></tr></thead><tbody>
+<tr><td><b>Kenney</b></td><td>统一色板低模角色，单角色可带 32 clips</td><td>CC0</td><td>GLB/GLTF/FBX</td><td class="no">403</td><td>★★★★★ 最贴低模知识片；下载走签名链接，无稳定 URL 可脚本化，人工下 zip</td></tr>
+<tr><td><b>Quaternius</b></td><td>~84 packs / 约 4000 模型，含 animated characters</td><td>82/84 CC0，2 个 QAL</td><td>FBX+.blend，部分 glTF</td><td class="no">403</td><td>★★★★ 量大；QAL 禁止把资产本身当资产包再分发</td></tr>
+<tr><td><b>KayKit</b></td><td>17 个统一风格低模角色包</td><td>CC0</td><td>FBX/glTF</td><td class="no">403</td><td>★★★★ 风格统一</td></tr>
+<tr><td><b>Poly Pizza</b></td><td>10700+ 低模单件，一键 GLB、有 API</td><td>逐模型 CC0 或 CC BY 3.0</td><td>GLB/FBX</td><td class="no">403</td><td>★★★★ 找单件最快；逐模型看许可</td></tr>
+<tr><td><b>Gobkit Free</b></td><td>8 个带骨骼动画低模角色</td><td>CC0</td><td>GLB（无 Draco）</td><td class="no">403</td><td>★★★ 动作烘焙在一条 track，需切片</td></tr>
+<tr><td><b>Mixamo (Adobe)</b></td><td>自动绑定 + 大型动作库</td><td>免费可商用、无需署名</td><td>FBX/DAE</td><td class="no">403</td><td>★★★★ 动作最全；<b>不得把原始文件分发给客户或非团队成员</b>，禁用于训练 ML 模型</td></tr>
+<tr><td><b>BlenderKit</b></td><td>Blender 内直接搜/拖</td><td>Royalty Free / CC0，均可商用</td><td>blend（插件）</td><td class="no">403</td><td>★★★ 插件支持 Blender 3.0+；Royalty Free 不允许转售 3D 模型本身，需登录</td></tr>
+<tr><td><b>Khronos Sample Assets</b></td><td>169 个模型，验证导入器/材质/动画特性</td><td>逐模型混合</td><td>GLB/glTF</td><td class="ok">✅ GitHub raw</td><td>本次用它跑通；<b>必须逐个读 README 的 Legal</b>：BrainStem 是 Poser EULA 不可用，Fox 模型 CC0 但绑定/动画是 CC BY</td></tr>
+<tr><td><b>Blender Studio Charge</b></td><td>工业场景、材质、几何节点、烟雾爆炸</td><td>CC0（2026 由 CC BY 调整）</td><td>blend / 扩展包</td><td class="no">403</td><td>官方扩展平台要求资产库 CC0；需 Blender 5.3+ 分发，3.0.1 手动下文件</td></tr>
+<tr><td>Poly Haven / ambientCG</td><td>写实 PBR 模型+HDRI / 贴图</td><td>CC0</td><td>glTF/FBX/USD · jpg/png/hdr</td><td class="no">403</td><td>人物少，适合环境光、材质、地面</td></tr>
+<tr><td>Blender Essentials</td><td>随发行版内置的笔刷/节点/几何节点</td><td>CC0</td><td>blend</td><td>—</td><td>管理机制本身有用，但<b>没有可直接用的角色</b></td></tr>
+</tbody></table>
+
+<h2>授权红线</h2>
+<div class="card"><ul>
+<li><b>free download ≠ license</b>。CC0 最省心；CC BY 要在片尾或页面可见处署名并说明是否修改。</li>
+<li>混合授权要拆开看：Fox 模型 CC0，但 Rigging &amp; Animation 是 CC BY 4.0。</li>
+<li><b>Mixamo / Quaternius QAL / BlenderKit Royalty Free 都允许成片商用，但不允许把 GLB/FBX 原始文件再分发</b>。我们的开源主工程若放 GLB，必须选 CC0 或 CC BY 项。</li>
+<li>Sketchfab / OpenGameArt / itch.io 逐模型授权差异大，只作最后兜底。</li>
+<li>素材需求单的 <code>evidence</code>（publisher + url + asOf）纪律同样适用于 3D 资产。</li>
+</ul></div>
+<div class="bad"><b>沙盒出口策略</b>：polyhaven / poly.pizza / kenney / quaternius / gobkit / 3dvalley / extensions.blender.org / blenderkit 全部 <b>403 policy_default_denied</b>，只有 GitHub raw 与 API 可用。这些站得在你本机下载后放进 <code>assets/3d/</code>；你本机网络不受此限。这和之前 <code>finance.baidu.com</code> 被挡是同一类，不是工程问题。</div>
+
+<h2>接进流水线的方式</h2>
+<pre>assets/3d/&lt;任意&gt;.glb
+  → pipeline/probe_asset_import.py     # 只导入 + 打印结构（骨骼/Action/材质/贴图/bbox）
+  → pipeline/render_asset_demo.py      # 导入 → Root Empty 按 bbox 归一化 → a6 取景照明 → 渲动画
+  → pipeline/make_asset_delivery.py    # 成片 / 8帧拼版 / 质感对照 / 帧差验证
+  → sample/asset/ 交付页 + 授权台账 assets/3d/LICENSES.md</pre>
+<div class="small">复用已标定的 a6 取景/照明旋钮（暗紫底 + 琥珀轮廓），角色几何/蒙皮/动画不碰；<code>--yaw / --target-height / --cam-x / --cam-y / --cam-z / --lens</code> 对齐朝向与构图。机器可读清单：<code>assets/3d/asset_sources.json</code>。</div>
+
+<h2>复跑命令</h2>
+<pre>cd /data/workspace/vibecoding_video
+cp /data/workspace/bin_blender /usr/local/bin/blender &amp;&amp; chmod +x /usr/local/bin/blender
+
+# 只导入看结构
+xvfb-run -a -s "-screen 0 1280x720x24" blender -b -P pipeline/probe_asset_import.py -- \
+    --asset assets/3d/CesiumMan.glb
+
+# 试片 1 帧先目视，再跑全动作
+xvfb-run -a -s "-screen 0 1280x720x24" blender -b -P pipeline/render_asset_demo.py -- \
+    --asset assets/3d/CesiumMan.glb --frames 1 --out out/_asset_trial
+xvfb-run -a -s "-screen 0 1280x720x24" blender -b -P pipeline/render_asset_demo.py -- \
+    --asset assets/3d/CesiumMan.glb --frames 48 --out out/asset_cesiumman
+python3 pipeline/make_asset_delivery.py</pre>
+
+<h2>两个必须说清的边界</h2>
+<div class="card"><ul>
+<li><b>视觉自检闸门是风格特定的</b>。<code>check_render_frames.py</code> 的「恰好 2 个白色高光块 / 暗调占比 ≥.85」是为 A6 哑光黑火柴人标定的；换成带贴图的彩色低模会失效，必须按新资产重新标定，不能 <code>--no-fail</code> 蒙过去。</li>
+<li><b>风格不自动对齐</b>。CesiumMan 有 Cesium logo 头和绿条纹，是 CC BY 链路验证样本，不是 A6 暖金暗影角色。要 A6 气质得：找 CC0 的极简/火柴人风格绑定角色，或把现成角色当基底换材质重绘贴图（那就属于"改资产"了）。</li>
+<li>仍是动作/链路验证 demo：无声优、无口型、无布料物理；音轨为程序化节拍；离线烘焙 PNG 再 ffmpeg 混流。</li>
+</ul></div>
+
+<div class="note" style="margin-top:24px"><b>授权署名</b>：Cesium Man by Cesium, <b>CC BY 4.0</b>, via Khronos glTF Sample Assets（© 2017, Cesium）。完整台账见 <code>assets/3d/LICENSES.md</code>，本工程未修改 GLB 本体，仅做缩放与场景套用。</div>
+</main></body></html>
