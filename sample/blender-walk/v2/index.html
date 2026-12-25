@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>v2 精细角色 · Blender 骨骼动画 | Web Coding 知识大赏</title>
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--surface2:#fbfaf7;--ink:#1d2126;--ink2:#454b54;--muted:#8b9099;
+--line:#e8e4dc;--line2:#d8d2c6;--accent:#b2762b;--noir:#2a1b33;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 16px}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:600 17px/1.3 var(--serif)}.brand em{font-style:normal;color:var(--accent)}
+.back{margin-left:auto;font-size:12px;color:var(--accent);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;background:var(--surface)}
+main{max-width:960px;margin:0 auto;padding:18px 16px 64px}
+h2{font:600 20px/1.4 var(--serif);margin:28px 0 10px}
+.lead{font:600 25px/1.5 var(--serif);margin:6px 0}
+.hint{color:var(--muted);font-size:12px;line-height:1.7}
+.note{background:var(--surface2);border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--ink2)}
+.good{background:#f3f8f4;border:1px solid #d8e8dc;border-radius:10px;padding:12px 14px;font-size:12.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(30,25,15,.05),0 8px 28px rgba(30,25,15,.04)}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.badge{border:1px solid var(--line2);border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--ink2);background:var(--surface)}
+.badge.on{background:var(--noir);border-color:var(--noir);color:#fff}
+.player{background:#08080b;border-radius:12px;padding:12px}
+.player video{display:block;width:100%;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11.5px}
+td b, b{color:var(--accent)}
+code{background:var(--surface2);padding:2px 5px;border-radius:4px;font-size:11.5px}
+pre{background:var(--noir);color:#eae4d8;border-radius:10px;padding:14px;overflow-x:auto;font-size:11.5px;line-height:1.7}
+img.sheet{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.duo{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32px}
+</style></head><body>
+<header><div class="hrow"><div class="brand">v2 精细角色 <em>· 骨骼动画</em></div>
+<a class="back" href="../">← v1 简笔版</a></div></header>
+<main>
+<div class="card" style="margin-top:0">
+ <div class="hint">回答「人物能不能再精细一点」· 4.0s / 30fps / 120 帧 · 开声音看</div>
+ <div class="lead">造型精度上去了，动作还是同一副骨架</div>
+ <div class="hint">这不是堆多边形做写实人，而是把简笔关节人做成<b>有设计感的角色</b>：锥台胶囊肢体、蛋形头带下颌、面部眼点、手掌手指、鞋、衣领门襟袖口琥珀细节件。</div>
+ <div class="badges"><span class="badge on">14 骨骼</span><span class="badge on">56 部件 / 13536 顶点</span><span class="badge on">4 材质</span>
+ <span class="badge">56 F-Curve / 6720 关键帧</span><span class="badge">EEVEE 24 samples</span><span class="badge">960×540</span></div>
+</div>
+
+<h2>① 成片（开声音看）</h2>
+<div class="player"><video controls playsinline preload="metadata" poster="walk_v2_contact.png">
+ <source src="walk_v2_4s.mp4" type="video/mp4">浏览器不支持，可<a href="walk_v2_4s.mp4" style="color:#f0b840">下载 MP4</a>。
+</video></div>
+<div class="good" style="margin-top:12px"><b>控制变量</b>：动作解析式、0.8s 步周期、三段节奏、相机机位、音轨都与 v1 一致（音轨逐字节相同），只换造型与材质灯光。所以两版能直接同帧对照，判断"精细"到底带来了什么。</div>
+
+<h2>② v1 / v2 同帧对照（8 帧 × 2 行）</h2>
+<a href="v1_v2_compare.png" target="_blank"><img class="sheet" src="v1_v2_compare.png"></a>
+<div class="hint" style="margin-top:6px">↑ 每列上方 v1 简笔关节人 / 下方 v2 精细角色（点击放大）。</div>
+
+<h2>③ 20 帧关键帧拼版</h2>
+<a href="walk_v2_contact.png" target="_blank"><img class="sheet" src="walk_v2_contact.png"></a>
+
+<h2>④ 精细在哪（清单）</h2>
+<div class="card" style="padding:6px 16px">
+<table>
+<tr><th>部位</th><th>v1</th><th>v2</th></tr>
+<tr><td>肢体</td><td>等半径圆柱（14 边形）</td><td><b>自绘 lathe 锥台胶囊</b>，上下半径不同、5 段 profile 圆滑过渡、24 环向分段</td></tr>
+<tr><td>躯干</td><td>单个椭球</td><td>胸廓 + 腰段锥台 + 髋 + 两侧肩三角，分段造型</td></tr>
+<tr><td>头</td><td>光球</td><td><b>蛋形头 + 下颌收窄</b>、脖子、双耳、眉、鼻梁、<b>A6 奶油白眼点</b></td></tr>
+<tr><td>手 / 脚</td><td>球 / 扁球</td><td>手掌 + 拇指 + 4 根手指简形、带鞋头的鞋与跟部收分</td></tr>
+<tr><td>服装细节</td><td>无</td><td><b>衣领 / 门襟 / 4 颗纽扣 / 袖口 / 袜口</b> 琥珀金属件</td></tr>
+<tr><td>材质</td><td>2 槽（身体 + 头）</td><td><b>4 槽</b>：哑光深紫黑、哑光黑、奶油白（眼点自发光）、琥珀金属（微发光）</td></tr>
+<tr><td>灯光</td><td>3 盏点光</td><td>4 盏：琥珀主光 / 梅紫补 / 强轮廓光 / 低位暖光，暗部转紫、轮廓更清</td></tr>
+<tr><td>顶点</td><td>3554</td><td><b>13536</b>（×3.8），仍是部件级刚性顶点组 + ARMATURE 形变</td></tr>
+</table></div>
+
+<h2>⑤ 骨架与驱动</h2>
+<div class="duo">
+ <div><a href="v2_rig_diagram.png" target="_blank"><img class="sheet" src="v2_rig_diagram.png"></a></div>
+ <div><div class="note">
+  <b>14 根骨骼</b>（v1 11 根 + neck / foot.L,R）<br>
+  pelvis → spine → neck → head<br>
+  spine → upper_arm → forearm<br>
+  pelvis → thigh → shin → foot<br><br>
+  <b>驱动不变</b>：解析式 → <code>set_world_rot()</code> 换算 → pose bone 四元数 → <code>keyframe_insert()</code> F-Curve（全 LINEAR）。屈膝仍是摆动期后折、支撑期伸直。<br><br>
+  <b>Root Empty</b> 承载整体位移，arm 与 body 相对矩阵恒定。
+ </div></div>
+</div>
+
+<h2>⑥ 精修过程排掉的两个瑕疵</h2>
+<div class="note">
+ <b>1 · 肩缝裂开、胳膊飞出</b>：肩三角球原本绑 <code>spine</code>，抬手 2.28 rad 时肩球留在躯干、上臂转走，接缝处断开。改成跟随对应 <code>upper_arm.*</code> 骨。<br><br>
+ <b>2 · 手掌飞到画面右上</b>：独立 <code>hand.*</code> 骨骼的 rest 方向非纯 −Z，父子链累积旋转把 <code>set_world_rot</code> 的世界轴换算放大，手掌与前臂末端分离（用顶点组包围盒定位到 <code>hand.L</code> 跑到 (0.43, 1.64, 1.80)）。修法是<b>保留手部造型、取消独立腕骨</b>，手掌/拇指/四指刚性跟随 <code>forearm.*</code>——牺牲腕部摆动，换回不穿帮。
+</div>
+
+<h2>⑦ 自己复跑</h2>
+<pre>cd /data/workspace/vibecoding_video
+xvfb-run -a -s "-screen 0 1280x720x24" blender -b -P pipeline/make_blender_walk_v2.py
+python3 pipeline/make_walk_v2_delivery.py     # mp4 + 拼版 + v1/v2 对照 + 骨架图</pre>
+<div class="hint" style="margin-top:8px">Blender 3.0.1（jammy 便携解包）/ 内置 Python 3.10.12 / 需 <code>xvfb-run</code>。EEVEE 24 samples，单进程 <code>render(animation=True)</code>，不并行开第二个 blender。</div>
+
+<div class="note" style="margin-top:16px"><b>边界</b>：仍是<b>造型与动作原理验证 demo</b>，不是成片——无表情、无口型、无布料物理、无手指动画；面部只有眼点/眉/鼻的简形；刚性蒙皮在极端关节角下仍会有硬接缝；音轨为程序化 75 BPM 节拍。缺 OCIO 回退 <code>Standard</code>，暗部偏暖棕，与 A6 官方分层全彩插画质感仍有距离。</div>
+</main>
+<footer>Web Coding 知识大赏 · 主编台流水线 · Blender 精细角色验证样本 v2</footer>
+</body></html>
