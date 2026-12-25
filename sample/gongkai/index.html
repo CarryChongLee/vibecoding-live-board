@@ -60,7 +60,21 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <div class="hint" style="margin-bottom:8px">点击任一格看代表帧大图；成片里每格都有各自的动效组合。</div>
 <div class="grid" id="grid"></div>
 
-<h2>③ Flash 原理 ↔ 本次实现</h2>
+<h2>③ S01 逐帧复刻 · 10 帧对照（关键校正）</h2>
+<div class="card">
+<div class="hint">用户抽出原片 S01 的 0.000–0.300s 共 10 帧（30fps）。逐像素中值背景建模 + 帧差 ROI 实测后，校正了上一版对象层的语法。</div>
+<div class="good" style="margin-top:10px"><b>实测结论：人物、台灯、柜子、右上「十月Archive」完全不动</b>（相邻差 0.06–0.49）；动的是日历 <b>20→21</b> 的状态帧、一串带数字的便签沿曲线 stagger 下落、字幕 alpha 淡入（累计差 30.17 但相邻差仅 4.26）、手中白→蓝光点、左下纸片堆轻翻。<b>没有整帧推近、没有运镜、没有人物侧身。</b></div>
+<div class="note" style="margin-top:10px">因此上一版四处错配已定位：人物 <code>sway</code>、整帧 <code>pushIn</code>、日历用压缩补间代替数字状态帧、飘纸用矩形等分 tiles 代替独立 sprite。正确语法是 <b>静态层锁死 + 状态帧 + 路径精灵 + 独立字幕层</b>，正好对应 Flash 的底层静止、逐帧动画档、元件/实例档、独立图层。</div>
+<div style="margin-top:12px"><a href="s01/s01_replica_contact.png" target="_blank"><img src="s01/s01_replica_contact.png" style="width:100%;border-radius:8px;border:1px solid var(--line)"></a></div>
+<div class="hint" style="margin-top:6px">↑ 上排原帧 / 下排复刻，共 10 帧（点击放大）。静止区累计差 原 0.678 → 复刻 0.234；动态区 原 17.253 → 复刻 6.875；累计差图相关系数 0.720。</div>
+<div class="player" style="margin-top:12px;max-width:640px"><video controls playsinline preload="metadata">
+ <source src="s01/s01_replica_2s.mp4" type="video/mp4"><a href="s01/s01_replica_2s.mp4" style="color:#f0b840">下载 S01 复刻成片</a>。
+</video></div>
+<div class="hint" style="margin-top:6px">同语法拉成 S01 镜长 2.30s 的循环成片。诊断全文：<code>references/gongkai-chengno/s01_frame_analysis.md</code>；引擎：<code>pipeline/make_s01_frame_replica.py</code>。</div>
+<div class="note" style="margin-top:10px"><b>诚实边界</b>：这是<b>语法级复刻</b>，不是像素级还原——原片有更密的运动模糊、粒子与日历撕页透视形变，复刻动态幅度约为原片 40%。另外，上方 60.5s 的 25 镜成片仍是<b>区域块近似版</b>，S01 逐帧复刻是升级前的语法验证样本，两者别混为一谈。</div>
+</div>
+
+<h2>④ Flash 原理 ↔ 本次实现</h2>
 <div class="card"><table>
 <tr><th>Flash</th><th>这次</th></tr>
 <tr><td>时间轴 / 播放头</td><td><code>shot_spec.json</code> 25 镜 a–b 切点，24fps 逐帧</td></tr>
@@ -73,7 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <tr><td>SWF 实时重绘</td><td>1452 张 PNG → H.264；用「可复现」换掉了「可交互」</td></tr>
 </table></div>
 
-<h2>④ 动效原语与工程</h2>
+<h2>⑤ 动效原语与工程</h2>
 <div class="card">
 <div class="hint">规格：<code>references/gongkai-chengno/shot_spec.json</code> · 引擎：<code>pipeline/make_dynamic_storyboard.py</code><br>
 对象种类：<code>sway / bob / drift / fall / flip / glow / orbit / reveal</code> · 舞台动效：<code>pushIn / slowPush / reveal / dim / draw / flow / glowPulse / colorShift / frame</code></div>
