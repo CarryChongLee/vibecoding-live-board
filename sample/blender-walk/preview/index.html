@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渲染档位 · 双档流水线 · 主编台</title>
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--ink:#1d2126;--ink2:#454b54;--muted:#8b8578;--line:#e6e0d4;--line2:#d8d2c6;--accent:#b2762b;--accent-soft:#f6ecd9;--serif:"Songti SC","STSong","SimSun",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--r:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;padding:14px 28px}.brand{font:600 19px/1.2 var(--serif)}.brand em{font-style:normal;color:var(--accent)}
+.back{margin-left:auto;color:var(--accent);text-decoration:none;font-size:12.5px}
+main{max-width:1180px;padding:26px 28px 80px}
+h2{font:600 16px/1.4 var(--sans);letter-spacing:1px;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+h2:after{content:'';flex:1;height:1px;background:var(--line)}
+h2:first-child{margin-top:0}
+.lead{font:400 22px/1.55 var(--serif);margin:0 0 18px}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:13px 16px;font-size:12.8px;color:#5c4a30;border-radius:0 var(--r) var(--r) 0;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:0 1px 3px rgba(30,25,15,.05)}
+video{width:100%;max-width:860px;border-radius:var(--r);display:block;background:#120e1c}
+img{width:100%;border-radius:var(--r);display:block;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px;background:var(--surface)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:600;background:#fbfaf7}
+td b{color:var(--accent)}
+pre{background:#fbfaf7;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font:11.5px/1.8 ui-monospace,Consolas,monospace;overflow-x:auto;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kpi .k{font-size:11px;color:var(--muted)}.kpi .v{font:600 22px/1.3 var(--sans);margin-top:4px}.kpi .s{font-size:11px;color:var(--muted);margin-top:3px}
+.small{font-size:11.8px;color:var(--muted);margin-top:8px}
+@media(max-width:640px){.hrow{padding:12px 16px}main{padding:18px 16px 60px}.lead{font-size:19px}}
+</style></head><body>
+<header><div class="hrow"><div class="brand">渲染档位 <em>· 双档流水线</em></div><a class="back" href="../">← 骨骼动画</a></div></header>
+<main>
+<h2>结论</h2>
+<p class="lead">把渲染成本从 11.8 分钟压到 5.1 分钟，画面几乎没变。</p>
+<div class="note"><b>同帧平均绝对差 0.47 / 255</b>（8 个抽样帧、统一放大到 480×270 后比较）：
+采样 24→8、分辨率 100%→75% 只带来极轻微的噪点与细节损失，造型、骨架、动作、材质节点、Fresnel 描边、眨眼全部与 v3 逐字一致。</div>
+<div class="grid">
+<div class="kpi"><div class="k">精修档实跑（v3）</div><div class="v">709s</div><div class="s">EEVEE 24 samples / 960×540 / 120 帧 / 5.82s 每帧</div></div>
+<div class="kpi"><div class="k">预览档实跑</div><div class="v">306s</div><div class="s">EEVEE 8 samples / 720×405 / 120 帧 / 2.51s 每帧</div></div>
+<div class="kpi"><div class="k">节省</div><div class="v">57%</div><div class="s">建场 4.3s + 渲染 301.6s</div></div>
+</div>
+
+<h2>预览档成片 · 4.0s / 30fps / 带音轨</h2>
+<div class="card"><video controls src="walk_preview_4s.mp4"></video>
+<div class="small">音轨与 v1 / v2 / v3 逐字节相同（75 BPM 程序化节拍）；画面为 720×405，yuv420p 编码时补 1 行像素对齐偶数高。</div></div>
+
+<h2>档位 benchmark · 同一进程 8 帧样本</h2>
+<div class="card"><img src="bench_report.png" alt="渲染档位耗时对照"></div>
+<table style="margin-top:14px"><thead><tr><th>档</th><th>引擎 / 采样</th><th>分辨率</th><th>单帧</th><th>120 帧外推</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>final_24</b></td><td>EEVEE / 24</td><td>960×540</td><td>12.82s</td><td>25.6 分</td><td>短样本首配置含 shader 编译；v3 全片实测 5.82s/帧更可靠</td></tr>
+<tr><td><b>draft_8</b></td><td>EEVEE / 8</td><td>960×540</td><td>4.24s</td><td>8.5 分</td><td>采样降至 8</td></tr>
+<tr><td><b>draft_8_p75</b></td><td>EEVEE / 8</td><td>720×405</td><td>2.77s</td><td>5.5 分</td><td>本次预览档，全片实测 2.51s/帧</td></tr>
+<tr><td>workbench</td><td>Workbench</td><td>960×540</td><td>1.48s</td><td>3.0 分</td><td>仅量速度：丢节点材质、灯光与 Fresnel，不作画质档</td></tr>
+</tbody></table>
+<div class="small">benchmark 与全片实跑的绝对值有差异（短样本含一次性初始化开销、机器负载不同），相对比例可信。数据落 <code>out/render_bench/report.json</code>。</div>
+
+<h2>同帧对照 · 上排精修档 / 下排预览档</h2>
+<div class="card"><img src="final_preview_compare.png" alt="8 个时间点双档并排对照"></div>
+
+<h2>20 帧关键帧拼版</h2>
+<div class="card"><img src="preview_contact.png" alt="预览档 20 帧拼版"></div>
+
+<h2>复跑命令</h2>
+<pre># 恢复便携 wrapper（沙盒会话间可能丢失）
+cp /data/workspace/bin_blender /usr/local/bin/blender &amp;&amp; chmod +x /usr/local/bin/blender
+
+cd /data/workspace/vibecoding_video
+
+# ① 量化档位（同一进程 8 帧 × 4 配置）
+xvfb-run -a -s "-screen 0 1280x720x24" blender -b -P pipeline/bench_blender_render.py
+
+# ② 预览档全片（本次交付，约 5 分钟）
+xvfb-run -a -s "-screen 0 1280x720x24" blender -b -P pipeline/make_blender_walk_render.py -- \
+    --samples 8 --pct 75 --frames 120 --out out/blender_walk_preview
+python3 pipeline/make_render_delivery.py --out out/blender_walk_preview
+
+# ③ 精修档全片（约 12 分钟）
+xvfb-run -a -s "-screen 0 1280x720x24" blender -b -P pipeline/make_blender_walk_render.py -- \
+    --samples 24 --pct 100 --frames 120 --out out/blender_walk_final</pre>
+
+<h2>边界</h2>
+<div class="card">
+<div>版本：Blender <b>3.0.1</b>（便携无 root 安装，内置 Python 3.10.12）；必须 <code>xvfb-run</code>，否则无 X 会 SIGABRT 134。</div>
+<div>缺 OCIO 配置，色彩管理回退 <code>Standard</code>，暗部偏暖棕，与 A6 官方分层全彩插画质感仍有距离；双档都吃这个回退，所以对照是公平的。</div>
+<div>仍是造型与动作原理验证 demo：无口型同步、无布料物理、无手指动画；眨眼是材质发光明灭而非眼皮几何。</div>
+<div>刚性主体 + 双骨关节球在极端关节角下有轻微形变；离线烘焙 PNG 再 ffmpeg 混流，非实时播放器。</div>
+<div>单进程、无并行、无随机、不导模型；v3 原脚本未改动，已交付产物仍按原命令可复现。</div>
+</div>
+</main></body></html>
