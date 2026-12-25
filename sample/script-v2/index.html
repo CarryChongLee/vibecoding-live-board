@@ -15,7 +15,8 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--sf)}
 th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:11px;color:var(--mut);background:#fbfaf7}
 .ok{color:var(--ok)}.no{color:var(--warn)}.warn{color:var(--warn)}
 pre{background:#fbfaf7;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:11.5px/1.8 ui-monospace,Consolas,monospace;overflow-x:auto;color:#454b54}
-.two{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:1000px){.two{grid-template-columns:1fr 1fr}}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.pt{min-height:300px}
 .pt{font:12.5px/1.9 ui-monospace,Consolas,"PingFang SC",monospace;background:#fbfaf7;border:1px solid var(--line);border-radius:10px;padding:14px;min-height:340px}
 .pl{margin-bottom:7px}.br{color:var(--mut);font-size:11px}.em{color:var(--mut);font-size:11px}.tx{color:var(--ink)}.ro{color:var(--acc);font-size:11px;margin-left:5px}
 .chip{display:inline-block;font-size:11px;padding:3px 9px;border-radius:99px;margin:2px 4px 2px 0;background:#f0ece2}.chip.ok{background:#eaf3ec;color:var(--ok)}.chip.warn{background:#f8eeeb;color:var(--warn)}
@@ -27,15 +28,25 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}code{background:#f0ece2;padd
 <header><div class="hr"><div class="brand">写稿工程 <em>v2 · 技术面 / 人味 / 合规闸</em></div><a class="back" href="../">← 主编台</a></div></header>
 <main>
 <h2>一句话结论</h2>
-<p class="lead">合规闸留着；「人味」那套指标化做法，撤了。</p>
-<div class="bad"><b>认账：v2 把「人味」做成了可量化指标，是同一个坑又踩了一次。</b>用平均句长、短句数、口语连接词数、自我修正词数当判据，结果把稿切成「数据短句 + 模板化过渡句」（「可先别急着下结论，一条一条摆」「再看两条，我先不下结论」），更像机器人念台账。而且 T2 用「句子与观测句相似度」做溯源，等于逼稿子复读台账原文。<b>数值自检通过了，通读这一遍没做</b>——跟之前「自检了没有」那次是同一类错。</div>
-<div class="note"><b>v3 的做法</b>：合规硬闸 C1–C6 一字不动（仍是 13/13 负例全阻断）；把 H 系列降级为「可读性下限 + 防播报腔」闸门，另加「有人在场」与「不得连续纯数据句」两项回归检查；删掉逼复读的 T2 文本相似判据，改成数值溯源；稿子手写，自己通读一遍再交。<b>指标不再宣称等于人味，最终判据是主编通读。</b></div>
+<p class="lead">方向对了：不是「有人味」，是「有个具体的人，用他自己的声线在说话」。</p>
+<div class="bad"><b>认账：v2 把「人味」做成了可量化指标，是同一个坑又踩了一次。</b>用平均句长、短句数、口语连接词数、自我修正词数当判据，结果把稿切成「数据短句 + 模板化过渡句」，更像机器人念台账。而且 T2 用「句子与观测句相似度」做溯源，等于逼稿子复读台账原文。<b>数值自检通过了，通读这一遍没做</b>——跟之前「自检了没有」那次是同一类错。</div>
+<div class="note"><b>现在收敛到具体声线：东北式俏皮话，慢半拍、先拿自己开涮、损盘面是轻损、不咋呼不卖萌。</b>v3 是「一个人在场」的工程下限，v4 是给这个人安上口音和分寸。合规硬闸 C1–C6 一字不动（13/13 负例仍全阻断），技术面仍只做已收盘的几何描述——俏皮话是<b>措辞节奏</b>，不是把中性结构改成带方向的隐喻。</div>
 <div class="kpi">
 <div><div class="k">对数字的反应</div><div class="v">1 → 8</div><div class="small">v2 指标版 → v3 人味版</div></div>
 <div><div class="k">技术维度覆盖</div><div class="v">0 → 5</div><div class="small">量能/广度/均线/分化/布林</div></div>
 <div><div class="k">可溯源技术观测</div><div class="v">17 条</div><div class="small">16 维度，逐条带 source + asOf</div></div>
 <div><div class="k">合规负例</div><div class="v">13 / 13</div><div class="small">10 负例 + 2 豁免阻断 + 1 豁免路径</div></div>
 </div>
+
+<h2>这种声线是怎么构成的</h2>
+<div class="card"><ul>
+<li><b>先拿自己开涮，不拿观众开涮</b>：4788 家下跌这天，自嘲可以，拿人亏的钱抖机灵不行。这是分寸，不是话术。</li>
+<li><b>慢半拍、懒、话少但拐弯</b>：「我还纳闷呢，钱是来了，人呢？」「行吧，我不吱声了」——段子落在反应上，不落在形容词上。</li>
+<li><b>比喻取最土最具体的生活事</b>：沙发、等灯、泡面、手揣兜里没舍得往外掏、收盘「搁最底下待着」。不取「小伞 / 小坑洞 / 双胞胎数字」那种萌化意象。</li>
+<li><b>俏皮话与中性几何描述不冲突</b>：「六条均线一条比一条高，收盘搁最底下待着」既是几何关系也是人话；换成「底盘垫高了」「67 点的小坑洞」就带形态与方向暗示，正好顶到 C4 要拦的东西。</li>
+<li><b>共情要收住</b>：「焦虑这玩意儿说不出口，我也不替谁下结论」——不灌鸡汤、不喊口号、不劝谁动。</li>
+</ul></div>
+<div class="bad">用户那版 39 个 emoji + 叠词，方向是想热闹，但装饰密度不等于俏皮：平均句长被撑到 41.5 字、短句 0 句、对数字的反应 1 次，而且 4788 家下跌那天用「🥺 / 🤣 / 小调皮鬼 / 🎈」收尾，情绪是错位的。emoji 进 voice-prompt 会被 TTS 忽略或读怪、进字幕轨会出方块。</div>
 
 <h2>稿面对照（12/25 同一天数据）</h2>
 <div class="two">
@@ -63,7 +74,7 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}code{background:#f0ece2;padd
 <div class="pl"><span class="br">[淡淡气声轻笑，收住]</span> <span class="em">(自嘲，别夸张)</span> <span class="tx">"认事实。"</span><span class="ro">#meme</span></div>
 <div class="pl"><span class="br">[呼气放松]</span> <span class="em">(松弛，看确认)</span> <span class="tx">"先把今天的数记着，下回对着看。"</span><span class="ro">#hook</span></div>
 <div class="pl"><span class="br">[放空停顿]</span> <span class="em">(像刚想起手机还在手里)</span> <span class="tx">"就到这儿，散了。"</span><span class="ro">#end</span></div></div></div>
-<div class="card" style="border-color:var(--acc)"><h3 style="margin:0 0 10px;font-size:13px;color:var(--acc)">v3 人味版 · 当前</h3><div class="pt"><div class="pl"><span class="br">[放空停顿，像刚坐下来]</span> <span class="em">(有点累，不像要开讲)</span> <span class="tx">"今儿这盘，我盯了半天才反应过来，指数没怎么动，人倒是散了不少。"</span><span class="ro">#thesis</span></div>
+<div class="card"><h3 style="margin:0 0 10px;font-size:13px">v3 「一个人在场」</h3><div class="pt"><div class="pl"><span class="br">[放空停顿，像刚坐下来]</span> <span class="em">(有点累，不像要开讲)</span> <span class="tx">"今儿这盘，我盯了半天才反应过来，指数没怎么动，人倒是散了不少。"</span><span class="ro">#thesis</span></div>
 <div class="pl"><span class="br">[轻吸气]</span> <span class="em">(像跟人翻旧账)</span> <span class="tx">"上回临走我说，看 1.2 万亿那个地板能不能抬起来。今天翻了一眼，抬是抬起来了，我认。"</span><span class="ro">#receipt</span></div>
 <div class="pl"><span class="br">[随口接，声音低了点]</span> <span class="em">(不是抱怨，就是记着)</span> <span class="tx">"可我顺手往下划，4788 家跌，二十日线跟收盘还差 67 点，这个数我记着，没别的意思。"</span><span class="ro">#receipt</span></div>
 <div class="pl"><span class="br">[放空停顿]</span> <span class="em">(想起件小事)</span> <span class="tx">"下班路口等灯，手机弹了两次推送，我都没点，风一吹把围巾往上拽了拽。"</span><span class="ro">#life</span></div>
@@ -76,18 +87,31 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}code{background:#f0ece2;padd
 <div class="pl"><span class="br">[淡淡气声]</span> <span class="em">(自嘲)</span> <span class="tx">"认事实吧，不替明天打包票。"</span><span class="ro">#meme</span></div>
 <div class="pl"><span class="br">[呼气放松，像准备关灯]</span> <span class="em">(松弛)</span> <span class="tx">"这几个数我先记着，下回摆出来对着看。"</span><span class="ro">#hook</span></div>
 <div class="pl"><span class="br">[放空停顿]</span> <span class="em">(像刚想起手机还在手里)</span> <span class="tx">"就到这儿，散了。"</span><span class="ro">#end</span></div></div></div>
+<div class="card" style="border-color:var(--acc)"><h3 style="margin:0 0 10px;font-size:13px;color:var(--acc)">v4 东北俏皮话 · 当前</h3><div class="pt"><div class="pl"><span class="br">[往沙发上一靠，先缓了口气]</span> <span class="em">(懒洋洋的，带点自嘲)</span> <span class="tx">"今儿这盘啊，指数没咋动，人先散了半屋子。"</span><span class="ro">#thesis</span></div>
+<div class="pl"><span class="br">[轻吸气]</span> <span class="em">(像翻旧账，不较劲)</span> <span class="tx">"上回临走我说，瞅瞅 1.2 万亿那个地板能不能抬起来。今儿抬是抬起来了，我认。"</span><span class="ro">#receipt</span></div>
+<div class="pl"><span class="br">[顺嘴接，声儿低了点]</span> <span class="em">(不是抱怨，就是记着)</span> <span class="tx">"可我顺手往下一划拉，4788 家跌，二十日线跟收盘还差 67 点，这个我记着，没别的意思。"</span><span class="ro">#receipt</span></div>
+<div class="pl"><span class="br">[放空愣神0.5秒]</span> <span class="em">(像想起件不值一提的小事)</span> <span class="tx">"下班路口等灯，手机蹦了两回推送，我没点，手揣兜里没舍得往外掏，风还挺给面儿。"</span><span class="ro">#life</span></div>
+<div class="pl"><span class="br">[边划拉边嘀咕]</span> <span class="em">(慢，像自己也没整明白)</span> <span class="tx">"回家泡上面才把软件打开。两市 12264.97 亿，比昨儿多 282.27 亿。我还纳闷呢，钱是来了，人呢？"</span><span class="ro">#tech</span></div>
+<div class="pl"><span class="br">[吸了口气，没急着往下]</span> <span class="em">(像怕自己说满)</span> <span class="tx">"再往下一看，735 家涨，4788 家跌，涨的占 13%。……行吧，我不吱声了，先别急着下结论。"</span><span class="ro">#tech</span></div>
+<div class="pl"><span class="br">[随口]</span> <span class="em">(平淡，像念自家账本)</span> <span class="tx">"上证收在 3557.74，离最近那条 5 日均线还差 31.74 点，六条均线一条比一条高，收盘搁最底下待着。"</span><span class="ro">#tech</span></div>
+<div class="pl"><span class="br">[轻笑半声，没什么笑意]</span> <span class="em">(自嘲)</span> <span class="tx">"沪深300 跌 0.68，中证1000 跌 2.21，差 1.53 个点。说白了，同一天里大盘那头还端着，小盘那头已经不言语了，根本不是一回事。"</span><span class="ro">#tech</span></div>
+<div class="pl"><span class="br">[停顿，像把手机扣沙发上]</span> <span class="em">(收住)</span> <span class="tx">"再看两条我就没看了。收盘比布林下轨 3566.10 还低 8.36 点，中轨跟二十日线一个数，省得记俩。"</span><span class="ro">#tech</span></div>
+<div class="pl"><span class="br">[叹气，压低]</span> <span class="em">(共情，不说教)</span> <span class="tx">"最磨人的不是那 0.72，是那点数字来回晃，看一眼、放一下、又想看一眼。焦虑这玩意儿说不出口，我也不替谁下结论，事实先摆这儿。"</span><span class="ro">#emotion</span></div>
+<div class="pl"><span class="br">[淡淡气声]</span> <span class="em">(自嘲，别夸张)</span> <span class="tx">"认事实，不替明天打包票。"</span><span class="ro">#meme</span></div>
+<div class="pl"><span class="br">[呼气放松，像准备关灯]</span> <span class="em">(松弛)</span> <span class="tx">"这几个数我先记着，下回摆出来对着瞅。"</span><span class="ro">#hook</span></div>
+<div class="pl"><span class="br">[放空停顿两秒]</span> <span class="em">(像刚想起手机还攥手里)</span> <span class="tx">"行了，就到这儿，散了吧。"</span><span class="ro">#end</span></div></div></div>
 </div>
-<div class="small">v3 样稿：<code>output/voice_prompt_20261225_v3_preview.md</code>，仅预览，不进 ledger、不覆盖 12/25 定稿。三段都是同一天同一批数据，唯一变量是「谁在说话」。</div>
+<div class="small">v4 样稿：<code>output/voice_prompt_20261225_v4_preview.md</code>，仅预览，不进 ledger、不覆盖 12/25 定稿。四段都是同一天同一批数据，唯一变量是「谁在说话」。</div>
 
-<h2>人味在哪里（三稿量化）</h2>
-<table><thead><tr><th>指标</th><th>旧稿</th><th>v2 指标版</th><th>v3 人味版</th></tr></thead><tbody><tr><td>平均句长（字）</td><td>48.11</td><td>17.13</td><td class="ok">32.08</td></tr><tr><td>第一人称出现</td><td>5</td><td>5</td><td class="ok">11</td></tr><tr><td>具体场景动作</td><td>8</td><td>5</td><td class="ok">19</td></tr><tr><td>对数字的反应</td><td>0</td><td>1</td><td class="ok">8</td></tr><tr><td>改口 / 未完成</td><td>0</td><td>2</td><td class="ok">4</td></tr></tbody></table>
-<div class="small">这些是<b>回归下限</b>，不是「人味分数」：v3 平均句长反而回到 32 字（长短交错），关键差在「对数字的反应」8 vs 1、「改口 / 未完成」4 vs 2、具体场景动作 19 vs 5。</div>
+<h2>五稿量化（回归下限，不是人味分数）</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>指标</th><th>旧稿</th><th>v2 指标</th><th>v3 人味</th><th>emoji 版</th><th>v4 俏皮话</th></tr></thead><tbody><tr><td>平均句长（字）</td><td>48.11</td><td>17.13</td><td>32.08</td><td>41.53</td><td class="ok">32.85</td></tr><tr><td>第一人称出现</td><td>5</td><td>5</td><td>11</td><td>11</td><td class="ok">10</td></tr><tr><td>具体场景动作</td><td>8</td><td>5</td><td>19</td><td>6</td><td class="ok">13</td></tr><tr><td>对数字的反应</td><td>0</td><td>1</td><td>8</td><td>1</td><td class="ok">5</td></tr><tr><td>改口 / 未完成</td><td>0</td><td>2</td><td>4</td><td>1</td><td class="ok">4</td></tr><tr><td>emoji 个数</td><td>0</td><td>0</td><td>0</td><td>39</td><td class="ok">0</td></tr><tr><td>C 系列全过</td><td>否</td><td>是</td><td>是</td><td>是</td><td class="ok">是</td></tr></tbody></table></div>
+<div class="small">v4 平均句长 32.85（长短交错）、对数字的反应 5 次、改口 4 次、emoji 0 个、C 系列全过、23 条规则过 22 条（唯一降级 R3 数据缺口）。用户 emoji 版的 15/23 里含「没补 frontmatter / 没带 #role」导致的结构项，不是稿子内容违规。</div>
 
 <h2>量化对照（旧稿 → v2 指标版，仅供诊断，不作为写稿目标）</h2>
 <table><thead><tr><th>指标</th><th>旧稿</th><th>v2 指标版</th></tr></thead><tbody><tr><td>平均句长</td><td>48.11</td><td class="ok">17.13</td></tr><tr><td>短句数</td><td>2</td><td class="ok">7</td></tr><tr><td>单句最多数字</td><td>5</td><td class="ok">3</td></tr><tr><td>抽象名词密度</td><td>0.111</td><td class="ok">0.0</td></tr><tr><td>技术维度覆盖</td><td>0</td><td class="ok">5</td></tr><tr><td>合规词命中合计</td><td>0</td><td class="ok">0</td></tr></tbody></table>
 <div class="small">这一张表就是上一轮我拿来当「人味改善」证据的东西——短句变多、句长变短、维度变多，但<b>没有一项能证明有人味</b>。真正的差别在上面那张「人味在哪里」。</div>
 
-<h2>23 条规则状态（v3 样稿）</h2>
+<h2>23 条规则状态（v4 样稿）</h2>
 <div class="card"><div class="small">唯一降级项 <b>R3</b>：股民高赞原话需 Windows + Edge CDP 采集，本期缺测。按人工豁免闸处理，<code>quote_source</code> 留空并写说明，不编原话。v2 指标版在新规则下会多挂一项 H2「对数字的反应不足」，正是「没有一点人味」的量化位置。</div></div>
 
 <h2>新增合规硬闸 C1–C6</h2>
@@ -100,6 +124,7 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}code{background:#f0ece2;padd
 <li><b>C6</b> 稿内至少 1 处克制声明</li>
 </ul></div>
 <div class="bad"><b>C 系列不可豁免</b>：<code>--waive C1</code> 会被直接拒绝并提示「请改稿而不是豁免」；<code>approve()</code> 也会忽略 frontmatter 里任何 C 前缀的 waiver。R3 这类数据源客观不可得的人工豁免闸保留。</div>
+<div class="note"><b>顺带修了两处规则误报（没放水）</b>：<code>pointActionPattern</code> 旧版首组含单字「到 / 看 / 破」，把「冲到12264.97亿」「多蹦出」误判成点位操作；现只留明确带行动触发语义的动词，去掉的部分由 C1/C2 词表与 <code>pointAnchorPattern</code> 覆盖。<code>requiredDisclaimerMarkers</code> 补了「先不 / 不搞 / 也不劝」等口语变体，避免把有克制语义的东北口语误判成无声明。收紧后 13/13 负例仍全阻断。</div>
 
 <h2>合规负例回归（全部阻断）</h2>
 <table><thead><tr><th>规则</th><th>用例</th><th>注入句</th><th>结果</th></tr></thead><tbody><tr><td>C1</td><td>建议加仓</td><td>逢低可以加仓，我先记着。</td><td class="ok">阻断</td></tr><tr><td>C2</td><td>点位操作化</td><td>下回盯3632，一个字不多说。</td><td class="ok">阻断</td></tr><tr><td>C2</td><td>方向预测</td><td>明天大概率企稳回升。</td><td class="ok">阻断</td></tr><tr><td>C2</td><td>目标位</td><td>后市看高到3700点。</td><td class="ok">阻断</td></tr><tr><td>C3</td><td>绝对化收益</td><td>这波稳赚，百分百不亏。</td><td class="ok">阻断</td></tr><tr><td>C3</td><td>煽动唱衰</td><td>崩了，赶紧快跑，别当韭菜。</td><td class="ok">阻断</td></tr><tr><td>C4</td><td>技术信号术语</td><td>二十日线是支撑位，破了就是破位。</td><td class="ok">阻断</td></tr><tr><td>C4</td><td>金叉死叉</td><td>MACD 金叉，底背离已经出现。</td><td class="ok">阻断</td></tr><tr><td>C5</td><td>伪造技术出处</td><td>布林带收口，中枢继续下移。</td><td class="ok">阻断</td></tr><tr><td>C6</td><td>去掉克制声明</td><td>删除克制声明</td><td class="ok">阻断</td></tr></tbody></table>
