@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <div class="player"><video controls playsinline preload="metadata" poster="walk_contact.png">
  <source src="walk_raise_hand.mp4" type="video/mp4">浏览器不支持，可<a href="walk_raise_hand.mp4" style="color:#f0b840">下载 MP4</a>。
 </video></div>
-<div class="good" style="margin-top:12px"><b>三段动作</b>：0–2.4s 走 3 个步周期（0.8s/步，75 BPM）→ 2.4–2.8s 站稳收势 → 2.8–4.0s 抬相机侧手臂并挥动两次。髋/膝反相摆动、膝只在摆动期弯曲、手臂与同侧腿反相、躯干有起伏与轻微侧倾；抬手段肩绕 X 转约 112°、肘再按 13 帧周期摆动。</div>
+<div class="good" style="margin-top:12px"><b>三段动作</b>：0–2.4s 走 3 个步周期（0.8s/步，75 BPM）→ 2.4–2.8s 站稳收势 → 2.8–4.0s 抬相机侧手臂并挥动两次。髋/膝反相摆动、<b>膝只在摆动期向后屈</b>（支撑期伸直承重）、手臂与同侧腿反相、躯干有起伏与轻微侧倾；抬手段肩绕 X 转约 112°、肘再按 13 帧周期摆动。</div>
 <div class="note" style="margin-top:10px">音轨是 75 BPM 程序化轻节拍，与 0.8s 步周期同拍，只为让节奏可见，不是成品 BGM。</div>
 
 <h2>② 关键帧拼版（20 帧）</h2>
@@ -82,17 +82,34 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 16px 32p
 <tr><td>整体位移</td><td>—</td><td><b>共同父级 Empty</b>（避免 modifier 把位移当相对骨架偏移）</td></tr>
 </table></div>
 
-<h2>⑤ 排掉的两个坑</h2>
+<h2>⑤ 屈膝方向修正（反了两处）</h2>
+<div class="card">
+<div class="good"><b>是反了，而且方向和相位同时反了。</b>原版 <code>knee = max(0, -cos(ph)) * .62</code> 且把角度取正号给小腿：正号绕世界 X 转会把小腿往 <b>+Y（前）</b> 折，等于膝盖前弯的反关节；<code>-cos</code> 的峰值又落在<b>支撑期</b>（脚该着地蹬地时），摆动期反而绷直。</div>
+<div class="hint" style="margin-top:10px">修法：相位改 <code>max(0, cos(ph + 左右偏移))</code>（只在摆动期屈膝），角度取<b>负号</b> <code>-knee * amp</code>（小腿向 -Y 后折）。</div>
+<div class="card" style="padding:6px 16px;margin-top:12px;box-shadow:none">
+<table>
+<tr><th>帧 / 相位</th><th>大腿角</th><th>小腿角</th><th>相对膝角</th><th>阶段</th><th>判定</th></tr>
+<tr><td>f01 / 0.00</td><td>+0.000</td><td>−0.620</td><td>−0.620</td><td>摆动期</td><td><b>正确（后折）</b></td></tr>
+<tr><td>f04 / 0.79</td><td>+0.368</td><td>−0.438</td><td>−0.438</td><td>摆动期</td><td>正确（后折）</td></tr>
+<tr><td>f07 / 1.57</td><td>+0.520</td><td>0.000</td><td>0.000</td><td>摆动期</td><td>伸直（准备落地）</td></tr>
+<tr><td>f13 / 3.14</td><td>0.000</td><td>0.000</td><td>0.000</td><td>支撑期</td><td>伸直承重</td></tr>
+<tr><td>f19 / 4.71</td><td>−0.520</td><td>0.000</td><td>0.000</td><td>支撑期</td><td>伸直承重</td></tr>
+<tr><td>f22 / 5.50</td><td>−0.368</td><td>−0.438</td><td>−0.438</td><td>摆动期</td><td>正确（后折）</td></tr>
+</table></div>
+<div class="hint" style="margin-top:8px">↑ 相对膝角 = 小腿世界方向相对大腿世界方向的绕 X 偏角，排除了「大腿本身前摆」的干扰。修后全程 <b>≤ 0</b>（只在摆动期为负 = 后折），支撑期恒为 0；无任何正值（前折）。修前峰值 <code>+0.620</code> 出现在 <code>ph=π</code> 支撑期，踝位于膝前 <b>+0.244</b>——正是反关节。</div>
+</div>
+
+<h2>⑥ 排掉的两个工程坑</h2>
 <div class="note">
  <b>1 · 部件飞出去</b>：起初把 11 根骨骼都建成根骨骼，且把整体位移打在 <code>arm.location</code> 上。上臂抬 112° 时前臂不跟随，且 ARMATURE modifier 把 <code>arm⁻¹·body</code> 里的位移当成「人物相对骨架的偏移」，关节旋转时把整条胳膊甩到远处。修法是<b>建父子链 + 用共同父级 Empty 承载位移</b>，让 arm 与 body 的相对矩阵恒定。<br><br>
  <b>2 · 软边蒙皮撕成锥状</b>：最早用「顶点到骨骼距离反比」自动混合权重，肩/肘大角度旋转时圆柱被拉尖。改成<b>部件级刚性顶点组 + 关节球遮缝</b>。
 </div>
 
-<h2>⑥ 自己复跑</h2>
+<h2>⑦ 自己复跑</h2>
 <pre>cd /data/workspace/vibecoding_video
 xvfb-run -a -s "-screen 0 1280x720x24" blender -b -P pipeline/make_blender_walk.py
 python3 pipeline/make_walk_delivery.py     # mp4 + 拼版 + 骨架图</pre>
-<div class="hint" style="margin-top:8px">Blender 3.0.1（jammy 便携解包）/ 内置 Python 3.10.12 / 需 <code>xvfb-run</code>，无 X 直连会 SIGABRT。EEVEE 16 samples，120 帧约 7.9 分钟（3.94s/帧），单进程 <code>render(animation=True)</code>，不并行开第二个 blender。</div>
+<div class="hint" style="margin-top:8px">Blender 3.0.1（jammy 便携解包）/ 内置 Python 3.10.12 / 需 <code>xvfb-run</code>，无 X 直连会 SIGABRT。EEVEE 16 samples，120 帧约 7.5 分钟（3.77s/帧），单进程 <code>render(animation=True)</code>，不并行开第二个 blender。</div>
 
 <div class="note" style="margin-top:16px"><b>边界</b>：这是<b>动作原理验证 demo</b>，不是成片——简笔关节人、无脸无衣、无表情、无场景叙事；抬手是肩+肘两段旋转，没有手指动画；音轨为程序化节拍。缺 OCIO 配置回退 <code>Standard</code>，暖金/深梅紫灯光偏灰。要接进知识大赏的实际片子，还得把它做成 A6 风格的角色资产与镜头表。</div>
 </main>
