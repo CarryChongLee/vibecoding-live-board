@@ -30,7 +30,7 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}code{background:#f0ece2;padd
 <h2>一句话结论</h2>
 <p class="lead">不是「有人味」，是「有个具体的人，用他自己的声线在说话」——而且他还得有一句期期都能认出来的标志包袱。</p>
 <div class="bad"><b>认账：v2 把「人味」做成了可量化指标，是同一个坑又踩了一次。</b>用平均句长、短句数、口语连接词数、自我修正词数当判据，结果把稿切成「数据短句 + 模板化过渡句」，更像机器人念台账。而且 T2 用「句子与观测句相似度」做溯源，等于逼稿子复读台账原文。<b>数值自检通过了，通读这一遍没做</b>——跟之前「自检了没有」那次是同一类错。</div>
-<div class="note"><b>现在收敛到具体声线：东北式俏皮话，慢半拍、先拿自己开涮、损盘面是轻损、不咋呼不卖萌。</b>v3 是「一个人在场」的工程下限，v4 是给这个人安上口音和分寸，v5 再给他一句**一期一处的自问自答 + 歇后语收口**当标志。合规硬闸 C1–C6 一字不动（13/13 负例仍全阻断），技术面仍只做已收盘的几何描述——俏皮话是<b>措辞节奏</b>，不是把中性结构改成带方向的隐喻，歇后语也不是合规豁免区。</div>
+<div class="note"><b>现在收敛到具体声线：东北式俏皮话，慢半拍、先拿自己开涮、损盘面是轻损、不咋呼不卖萌。</b>v3 是「一个人在场」的工程下限，v4 是给这个人安上口音和分寸，v5 再给他一句**一期一处的自问自答 + 歇后语收口**当标志。合规硬闸 C1–C6 一字不动（13/13 负例仍全阻断），技术面仍只做已收盘的几何描述——俏皮话是<b>措辞节奏</b>，不是把中性结构改成带方向的隐喻，歇后语也不是合规豁免区。v6 是**拿实际合成的音频复核过**的微调版：标志句从带数字铺垫改成短脆收口，气口从括号搬进念法指令与破句位。</div>
 <div class="kpi">
 <div><div class="k">对数字的反应</div><div class="v">1 → 8</div><div class="small">v2 指标版 → v3 人味版</div></div>
 <div><div class="k">技术维度覆盖</div><div class="v">0 → 5</div><div class="small">量能/广度/均线/分化/布林</div></div>
@@ -47,7 +47,7 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}code{background:#f0ece2;padd
 <li><b>共情要收住</b>：「焦虑这玩意儿说不出口，我也不替谁下结论」——不灌鸡汤、不喊口号、不劝谁动。</li>
 <li><b>一期留一处标志锚点</b>：短设问 →「这就叫」→ 当天 1–2 个真实数值摆出两头不对付 → 土味收口。句式期期固定、内容随数据自造，这是喜剧的标志包袱，不是每句都填的模板。</li>
 </ul></div>
-<div class="note"><b>标志锚点学的是结构，不是搬台词。</b>「家人们这叫啥啊」「一根筋两头堵」是别人已成标志的原句，不抄、不换近义词擦边；本期自造的是「这叫啥呢，这就叫，量这头多了 282.27 亿，涨的那头剩 735 家，两头愣是没照上面儿啊」。两个数值都在台账里、不带方向形态暗示，<b>歇后语不是合规豁免区</b>。<br><br><b>刻意不做成第 24 条硬规则</b>：一旦变成「命中标记数 >=1」的指标，下一版就会满篇自问自答，标志句当场作废——和 v2 凑短句数、emoji 版凑装饰密度是同一个错。<code>pipeline/check_voice_signature.py</code> 只做诊断（恰好 1 处 / 位置 / 数值溯源 / 无方向术语 / 不抄他人原句），不阻断审批；v5 实跑 11/11，多处锚点反例会挂 <code>exactly_one</code>。</div>
+<div class="note"><b>标志锚点学的是结构，不是搬台词。</b>「家人们这叫啥啊」「一根筋两头堵」是别人已成标志的原句，不抄、不换近义词擦边；v5 自造的是「这叫啥呢，这就叫，量这头多了 282.27 亿，涨的那头剩 735 家，两头愣是没照上面儿啊」，两个数值都在台账里；<b>音频复核后 v6 改成短脆版</b>：「这叫啥呢，这就叫，量是多了一截，涨的剩一小撮，两头愣是没照上面儿啊」——句式不变、识别符还在，去掉长小数，同事实口语量词化、不带方向形态暗示。<b>歇后语不是合规豁免区</b>。<br><br><b>刻意不做成第 24 条硬规则</b>：一旦变成「命中标记数 >=1」的指标，下一版就会满篇自问自答，标志句当场作废——和 v2 凑短句数、emoji 版凑装饰密度是同一个错。<code>pipeline/check_voice_signature.py</code> 只做诊断（恰好 1 处 / 位置 / 数值溯源 / 无方向术语 / 不抄他人原句），不阻断审批；v5 实跑 11/11，多处锚点反例会挂 <code>exactly_one</code>。</div>
 <div class="bad">用户那版 39 个 emoji + 叠词，方向是想热闹，但装饰密度不等于俏皮：平均句长被撑到 41.5 字、短句 0 句、对数字的反应 1 次，而且 4788 家下跌那天用「🥺 / 🤣 / 小调皮鬼 / 🎈」收尾，情绪是错位的。emoji 进 voice-prompt 会被 TTS 忽略或读怪、进字幕轨会出方块。</div>
 
 <h2>稿面对照（12/25 同一天数据）</h2>
@@ -102,7 +102,7 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}code{background:#f0ece2;padd
 <div class="pl"><span class="br">[淡淡气声]</span> <span class="em">(自嘲，别夸张)</span> <span class="tx">"认事实，不替明天打包票。"</span><span class="ro">#meme</span></div>
 <div class="pl"><span class="br">[呼气放松，像准备关灯]</span> <span class="em">(松弛)</span> <span class="tx">"这几个数我先记着，下回摆出来对着瞅。"</span><span class="ro">#hook</span></div>
 <div class="pl"><span class="br">[放空停顿两秒]</span> <span class="em">(像刚想起手机还攥手里)</span> <span class="tx">"行了，就到这儿，散了吧。"</span><span class="ro">#end</span></div></div></div>
-<div class="card" style="border-color:var(--acc)"><h3 style="margin:0 0 10px;font-size:13px;color:var(--acc)">v5 标志锚点版 · 当前</h3><div class="pt"><div class="pl"><span class="br">[往沙发上一靠，先缓了口气]</span> <span class="em">(懒洋洋的，带点自嘲)</span> <span class="tx">"今儿这盘啊，指数没咋动，人先散了半屋子。"</span><span class="ro">#thesis</span></div>
+<div class="card" style="border-color:var(--acc)"><h3 style="margin:0 0 10px;font-size:13px;color:var(--acc)">v5 标志锚点版</h3><div class="pt"><div class="pl"><span class="br">[往沙发上一靠，先缓了口气]</span> <span class="em">(懒洋洋的，带点自嘲)</span> <span class="tx">"今儿这盘啊，指数没咋动，人先散了半屋子。"</span><span class="ro">#thesis</span></div>
 <div class="pl"><span class="br">[轻吸气]</span> <span class="em">(像翻旧账，不较劲)</span> <span class="tx">"上回临走我说，瞅瞅 1.2 万亿那个地板能不能抬起来。今儿抬是抬起来了，我认。"</span><span class="ro">#receipt</span></div>
 <div class="pl"><span class="br">[顺嘴接，声儿低了点]</span> <span class="em">(不是抱怨，就是记着)</span> <span class="tx">"可我顺手往下一划拉，4788 家跌，二十日线跟收盘还差 67 点，这个我记着，没别的意思。"</span><span class="ro">#receipt</span></div>
 <div class="pl"><span class="br">[放空愣神0.5秒]</span> <span class="em">(像想起件不值一提的小事)</span> <span class="tx">"下班路口等灯，手机蹦了两回推送，我没点，手揣兜里没舍得往外掏，风还挺给面儿。"</span><span class="ro">#life</span></div>
@@ -119,6 +119,16 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}code{background:#f0ece2;padd
 </div>
 <div class="small">v5 样稿：<code>output/voice_prompt_20261225_v5_preview.md</code>，仅预览，不进 ledger、不覆盖 12/25 定稿。五段都是同一天同一批数据，唯一变量是「谁在说话」；<b>v4 → v5 只多了一处标志锚点</b>，适合直接 A/B 听差异。</div>
 
+<h2>音频听感复核（1225v3 口播 wav · 113.41s）</h2>
+<div class="card"><ul>
+<li><b>先纠正一个预期</b>：气口标注与行间空行不是纯装饰，TTS 确实执行了——66 处停顿、静音占 35.2%、最长 1.86s 精确落在结尾「放空停顿两秒」处；前后段 RMS 0.0596 → 0.0508，「叹气，压低」有对应。</li>
+<li><b>但「慢半拍」被做成了「一顿一顿」</b>：常规句间 0.35–0.8s 有 39 处共 21.52s，句内犹豫短顿只有 14 处；有声段中位 0.52s（约 3 字），有效语速 6.17 字/s 并不慢，整体听着慢是因为<b>每句都停差不多久</b>。东北式唠嗑该是连着说、偶尔愣一下。</li>
+<li><b>转写暴露三处落地问题</b>：「我认。可我顺手」连读成「我认可」；「12264.97 亿」念成「1万千264.97亿」；「布林下轨/中轨」听成「下轴/中轴」、「焦虑」成「焦路」。稿里的精确数值不能改（C5/T2 要溯源、字幕也用它），只能加破句位与念法指令。</li>
+<li><b>最像人话的两段</b>：「风还挺给面儿」「省得记俩」这类土味收口，以及「最磨人的不是那 0.72…看一眼、放一下、又想看一眼」整段共情——<b>声线方向对，问题在节奏形态不在措辞</b>。</li>
+</ul></div>
+<div class="note"><b>标志句式的决定：选短脆版。</b>声音里长小数已经吃力，v5 那句再塞两个数字会变成全片最难念的一句，包袱当场不脆。v6 压到 34 字、句式不变，契约 <code>voiceSignature.must</code> 改为「若出现数值必须可溯源」，诊断脚本同步允许口语量词化短脆版（带伪造数值仍会挂）。<br><br><b>别把链路的锅算到文案上</b>：「一行一停、匀着切」是逐行合成的产物，文案只能给破句位和念法指令；要真「连着唠、偶尔愣一下」，得靠支持 SSML/韵律控制的 TTS，或后期时间轴重排气口。全文实测与边界见 <code>references/audio-review-1225.md</code>。</div>
+<div class="small">v6 样稿：<code>output/voice_prompt_20261225_v6_preview.md</code> —— 在 v5 上只动四处（header 念法指令、锚点短脆化、两处破折号断句位）。23 条过 22、C 系列全过、锚点诊断 11/11、13/13 负例仍全阻断。</div>
+
 <h2>六稿量化（回归下限，不是人味分数）</h2>
 <div class="card" style="overflow-x:auto"><table><thead><tr><th>指标</th><th>旧稿</th><th>v2 指标</th><th>v3 人味</th><th>emoji 版</th><th>v4 俏皮</th><th>v5 锚点</th></tr></thead><tbody><tr><td>平均句长（字）</td><td>48.11</td><td>17.13</td><td>32.08</td><td>41.53</td><td>32.85</td><td class="ok">33.14</td></tr><tr><td>第一人称出现</td><td>5</td><td>5</td><td>11</td><td>11</td><td>10</td><td class="ok">10</td></tr><tr><td>具体场景动作</td><td>8</td><td>5</td><td>19</td><td>6</td><td>13</td><td class="ok">14</td></tr><tr><td>对数字的反应</td><td>0</td><td>1</td><td>8</td><td>1</td><td>5</td><td class="ok">5</td></tr><tr><td>改口 / 未完成</td><td>0</td><td>2</td><td>4</td><td>1</td><td>4</td><td class="ok">4</td></tr><tr><td>emoji 个数</td><td>0</td><td>0</td><td>0</td><td>39</td><td>0</td><td class="ok">0</td></tr><tr><td>标志锚点（处）</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="ok">1</td></tr><tr><td>C 系列全过</td><td>否</td><td>是</td><td>是</td><td>是</td><td>是</td><td class="ok">是</td></tr></tbody></table></div>
 <div class="small">v5 平均句长 33.14、对数字的反应与改口不减、emoji 0 个、标志锚点 1 处、C 系列全过、23 条规则过 22 条（唯一降级 R3 数据缺口）。用户 emoji 版的 15/23 里含「没补 frontmatter / 没带 #role」导致的结构项，不是稿子内容违规。</div>
@@ -127,8 +137,8 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}code{background:#f0ece2;padd
 <table><thead><tr><th>指标</th><th>旧稿</th><th>v2 指标版</th></tr></thead><tbody><tr><td>平均句长</td><td>48.11</td><td class="ok">17.13</td></tr><tr><td>短句数</td><td>2</td><td class="ok">7</td></tr><tr><td>单句最多数字</td><td>5</td><td class="ok">3</td></tr><tr><td>抽象名词密度</td><td>0.111</td><td class="ok">0.0</td></tr><tr><td>技术维度覆盖</td><td>0</td><td class="ok">5</td></tr><tr><td>合规词命中合计</td><td>0</td><td class="ok">0</td></tr></tbody></table>
 <div class="small">这一张表就是上一轮我拿来当「人味改善」证据的东西——短句变多、句长变短、维度变多，但<b>没有一项能证明有人味</b>。真正的差别在上面那张「人味在哪里」。</div>
 
-<h2>23 条规则状态（v5 样稿）</h2>
-<div class="card"><div class="small">唯一降级项 <b>R3</b>：股民高赞原话需 Windows + Edge CDP 采集，本期缺测。按人工豁免闸处理，<code>quote_source</code> 留空并写说明，不编原话。v2 指标版在新规则下会多挂一项 H2「对数字的反应不足」，正是「没有一点人味」的量化位置。</div></div>
+<h2>23 条规则状态（v6 样稿）</h2>
+<div class="card"><span class="chip ok">R1 ✓</span><span class="chip ok">R2 ✓</span><span class="chip warn">R3 降级</span><span class="chip ok">R4 ✓</span><span class="chip ok">R5 ✓</span><span class="chip ok">R6 ✓</span><span class="chip ok">R7 ✓</span><span class="chip ok">R8 ✓</span><span class="chip ok">R9 ✓</span><span class="chip ok">C1 ✓</span><span class="chip ok">C2 ✓</span><span class="chip ok">C3 ✓</span><span class="chip ok">C4 ✓</span><span class="chip ok">C5 ✓</span><span class="chip ok">C6 ✓</span><span class="chip ok">T1 ✓</span><span class="chip ok">T2 ✓</span><span class="chip ok">T3 ✓</span><span class="chip ok">H1 ✓</span><span class="chip ok">H2 ✓</span><span class="chip ok">H3 ✓</span><span class="chip ok">H4 ✓</span><span class="chip ok">H5 ✓</span><div class="small">唯一降级项 <b>R3</b>：股民高赞原话需 Windows + Edge CDP 采集，本期缺测。按人工豁免闸处理，<code>quote_source</code> 留空并写说明，不编原话。v2 指标版在新规则下会多挂一项 H2「对数字的反应不足」，正是「没有一点人味」的量化位置。</div></div>
 
 <h2>新增合规硬闸 C1–C6</h2>
 <div class="card"><ul>
