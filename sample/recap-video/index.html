@@ -1,65 +1,79 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>12/25 收盘复盘 · 口播成片</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>12/25 收盘复盘 · 墨金版口播成片</title>
 <style>
-:root{--bg:#17121c;--sf:#221a27;--ink:#eee8dc;--mut:#9a9184;--line:#3a2f40;--acc:#e0a856}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-header{position:sticky;top:0;z-index:9;background:rgba(23,18,28,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
-.hr{display:flex;align-items:center;gap:12px;padding:13px 22px}.brand{font:600 18px/1.2 "Songti SC","STSong","SimSun",serif}.brand em{font-style:normal;color:var(--acc)}
-.back{margin-left:auto;color:var(--acc);text-decoration:none;font-size:12.5px}
-main{max-width:900px;padding:22px 20px 70px;margin:0 auto}
-video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000;display:block}
+:root{--ground:#0E1512;--sf:#16201b;--ink:#E9E2D0;--mut:#8FA095;--line:#334038;--gold:#C9A45C}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:9;background:rgba(14,21,18,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.hr{display:flex;align-items:center;gap:12px;padding:13px 22px;border-top:4px solid var(--gold)}
+.brand{font:600 18px/1.2 "Songti SC","STSong","SimSun",serif}.brand em{font-style:normal;color:var(--gold)}
+.back{margin-left:auto;color:var(--gold);text-decoration:none;font-size:12.5px}
+main{max-width:820px;padding:22px 20px 70px;margin:0 auto}
+video{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--gold);background:#000}
 h2{font:600 15px/1.4 sans-serif;letter-spacing:1px;margin:28px 0 10px;display:flex;align-items:center;gap:10px}
 h2:after{content:'';flex:1;height:1px;background:var(--line)}
 .lead{font:400 19px/1.6 "Songti SC","STSong","SimSun",serif;margin:0 0 14px}
-.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
-.kpi div{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
-.kpi .k{font-size:11px;color:var(--mut)}.kpi .v{font:600 19px/1.3 sans-serif;color:var(--acc);margin-top:3px}
+.kpi div{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:11px 13px}
+.kpi .k{font-size:11px;color:var(--mut)}.kpi .v{font:600 19px/1.3 sans-serif;color:var(--gold);margin-top:3px}
 ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}
-pre{background:#120e16;border:1px solid var(--line);border-radius:10px;padding:13px 15px;font:11.5px/1.8 ui-monospace,Consolas,monospace;overflow-x:auto;color:#c9c1b4}
-code{background:#2d2333;padding:1px 5px;border-radius:4px;font-size:12px}
+pre{background:#0b110e;border:1px solid var(--line);border-radius:8px;padding:13px 15px;font:11.5px/1.8 ui-monospace,Consolas,monospace;overflow-x:auto;color:#c9c1b4}
+code{background:#233029;padding:1px 5px;border-radius:4px;font-size:12px}
 .small{font-size:11.8px;color:var(--mut);margin-top:9px}
-.note{background:#2a2030;border-left:3px solid var(--acc);padding:12px 15px;font-size:12.8px;border-radius:0 10px 10px 0;color:#d8c6a8;margin:12px 0}
-a{color:var(--acc)}
+.note{background:#1c2721;border-left:3px solid var(--gold);padding:12px 15px;font-size:12.8px;border-radius:0 8px 8px 0;color:#d8c6a8;margin:12px 0}
+a{color:var(--gold)}
+.sw{display:inline-block;width:13px;height:13px;border-radius:2px;vertical-align:-2px;margin-right:5px}
 </style></head><body>
-<header><div class="hr"><div class="brand">每日复盘 <em>· 12/25 口播成片</em></div><a class="back" href="../">← 主编台</a></div></header>
+<header><div class="hr"><div class="brand">每日复盘 <em>· 墨金版成片</em></div><a class="back" href="../">← 主编台</a></div></header>
 <main>
 <video controls playsinline poster="cover.png" preload="metadata">
   <source src="recap_1225.mp4" type="video/mp4">
 </video>
-<div class="small">如果手机浏览器不自动播，点一下播放键；建议开声音。</div>
+<div class="small">竖版 9:16，手机全屏观看效果最好；建议开声音。</div>
 
 <h2>一句话说明</h2>
-<p class="lead">用你发的那条口播 wav 当音轨，画面是代码逐帧画出来的 13 张数据卡——不是文生视频，也不是把静态图推近。</p>
+<p class="lead">用你发的那条口播 wav 当音轨，画面按项目 <b>ink_gold 墨金 VI</b> 代码逐帧画出 13 张数据卡——不是文生视频，也不是把静态图推近。</p>
 <div class="kpi">
-<div><div class="k">时长 / 规格</div><div class="v">113.41s</div><div class="small">1280×720 · 24fps</div></div>
+<div><div class="k">时长 / 规格</div><div class="v">113.41s</div><div class="small">1080×1920 · 30fps</div></div>
+<div><div class="k">VI 主题</div><div class="v">墨金</div><div class="small">shared/vi/themes.json</div></div>
 <div><div class="k">镜头 / 句卡</div><div class="v">13</div><div class="small">音频静音段吸附切点</div></div>
 <div><div class="k">卡点脉冲</div><div class="v">39</div><div class="small">静音 ≥0.45s 处</div></div>
-<div><div class="k">音轨</div><div class="v">原 wav</div><div class="small">包络相关 0.9999</div></div>
 </div>
 
-<div class="note"><b>一个必须先说清的边界</b>：音轨是 <code>1225v3收盘复盘口播.wav</code>，对应 <b>v4 东北俏皮话稿</b>，<b>不含 v6 那句标志锚点</b>（「量是多了一截，涨的剩一小撮…」）。所以这版片子里没有那句；要让它进片，得先按 v6 稿重新合成一条音频，画面端不用重做，换音轨再对齐一次切点即可。</div>
+<div class="note"><b>上一版搞错了，这版是重做的。</b>之前那版是 1280×720 横版、深紫底、无衬线黑体、琥珀黄，把 A6 暖金暗影那套混了进来，<b>完全没接项目 VI 令牌</b>。这版色板、字体、画布、装帧层全部从 <code>shared/vi/themes.json</code> 的 <code>ink_gold</code> 动态读取，对齐 12/22、12/23 的墨金样片。</div>
+
+<h2>墨金 VI 落地</h2>
+<div class="card"><ul>
+<li><b>色板</b>：<span class="sw" style="background:#0E1512"></span>墨绿黑 #0E1512 底 / <span class="sw" style="background:#E9E2D0"></span>暖纸白 #E9E2D0 字 / <span class="sw" style="background:#C9A45C"></span>古金 #C9A45C 强调 / <span class="sw" style="background:#8FA095"></span>鼠尾草灰 #8FA095 次要；<span class="sw" style="background:#E24B4A"></span>涨红 #E24B4A / <span class="sw" style="background:#3D9B7A"></span>跌绿 #3D9B7A <b>只用于数字与方向</b>。</li>
+<li><b>字体</b>：思源宋体（Noto Serif CJK SC），标题 Black / 字幕 Bold 56px；不混无衬线。</li>
+<li><b>装帧层</b>：顶部古金条、左上金色细框方标签常驻、右上「圆环加一点」logo、底部<b>墨绿底条 + 金色下划线</b>字幕、鼠尾草灰来源标注、进度条。</li>
+<li><b>节奏规范</b>：字幕每行 ≤16 字、古金关键词每屏 ≤2、背景 60% / 文字 30% / 强调 10%。</li>
+<li><b>画布</b>：1080×1920 / 30fps，取 <code>themes.json</code> 的 <code>canvas</code>，不写死。</li>
+</ul></div>
 
 <h2>画面里在动的是什么</h2>
 <div class="card"><ul>
-<li><b>数据生长</b>：量能柱环比增量段、735/4788 家数对比条、六条均线依次亮起、300 与 1000 的跌幅柱、布林下轨与收盘的间距线，都按帧进度长出来。</li>
-<li><b>逐字字幕</b>：按完整句折行固定位置，字符依次出现，排版不跳；与音频静音吸附的 13 段切点对应。</li>
-<li><b>光层</b>：暖金光晕呼吸 + 48 个定点各自相位的明灭 + 39 处卡点细线自中心生长，都是帧驱动的亮度变化，<b>没有整帧推近、没有图层平移</b>。</li>
-<li><b>不重复念稿</b>：卡上只放图形与结构化短标（如「MA5 ↔ 收盘 31.74 点」），完整口播句只在底部字幕出现一次。</li>
+<li><b>数据生长</b>：量能柱环比增量段、735/4788 家数对比条、六条均线依次亮起、300 与 1000 的跌幅柱、布林下轨与收盘的间距线，按帧进度长出来。</li>
+<li><b>逐字字幕</b>：按完整句折行固定位置，字符依次出现；数字/百分号串按不可分 token 整体落行，<b>不会把 12264.97 从中间劈成两行</b>，行首不留标点空格。</li>
+<li><b>光层</b>：暖金光晕呼吸 + 54 个定点各自相位明灭 + 39 处卡点细线自中心生长，都是帧驱动的亮度变化，<b>无整帧推近、无图层平移</b>。</li>
+<li><b>不重复念稿</b>：卡上只放图形与结构化短标，完整口播句只在底部字幕出现一次。</li>
 </ul></div>
-<div class="small">量化自检：全片抽 75 对相邻帧，平均差 0.706、中位 0.675、75/75 对有变化、0 对静止；成片音频与源 wav 包络相关 0.9999；ffprobe 确认 H.264 + AAC、1280×720/24fps、113.417s。</div>
+<div class="small">自检：13 张试片帧 + 6 张编码后抽帧目视通过；抽 77 对相邻帧全有变化、0 对静止；成片音频与源 wav 包络相关 0.9999；ffprobe 确认 H.264 + AAC、1080×1920/30fps、113.434s。</div>
 
 <h2>数字口径与合规</h2>
 <div class="card"><ul>
-<li>画面里的数值全部取自 <code>tech_20261225.json</code> 与 <code>close_20261225.json</code>：3557.74 / −0.72% / 1.2 万亿 / 12264.97 亿 / 282.27 亿 / 735 / 4788 / 13% / 31.74 点 / 0.68 / 2.21 / 1.53 / 3625.04 / 67.30 / 3566.10 / 8.36 / 0.72。</li>
+<li>画面数值全部取自 <code>tech_20261225.json</code> 与 <code>close_20261225.json</code>：3557.74 / −0.72% / 1.2 万亿 / 12264.97 亿 / 282.27 亿 / 735 / 4788 / 13% / 31.74 点 / 0.68 / 2.21 / 1.53 / 3625.04 / 67.30 / 3566.10 / 8.36 / 0.72 / 2380。</li>
 <li>六条均线只画示意阶梯并标周期名，<b>台账未给的具体点位不补写</b>；柱高只按台账两数归一化，不显示推算绝对值。</li>
-<li>顶栏常驻「已收盘结构描述 · 不构成建议」；技术分析只做几何描述，不带方向、形态、缺口暗示。</li>
+<li>顶栏常驻「已收盘结构描述」、底部「不构成建议」；技术分析只做几何描述，不带方向、形态、缺口暗示。</li>
 </ul></div>
+
+<div class="note"><b>一个边界</b>：音轨是 <code>1225v3收盘复盘口播.wav</code>，对应 <b>v4 东北俏皮话稿</b>，<b>不含 v6 标志锚点句</b>。要让那句进片，先按 v6 稿重合成音频，画面端换音轨再吸附一次切点即可。</div>
 
 <h2>复跑</h2>
 <pre>cd /data/workspace/vibecoding_video
 python3 pipeline/make_recap_video.py
-# 单次进程内逐帧 pipe 给 ffmpeg，音频与画面一次混流，不落盘 PNG 序列
-# 产物：out/recap_1225.mp4 / recap_1225_cover.png / recap_1225_spec.json</pre>
-<div class="small">时间轴规格在 <code>out/recap_1225_spec.json</code>（13 段起止、句文、39 个卡点来源），改稿或换音频后重跑即可重新吸附切点。<a href="../script-v2/">← 写稿工程对照页</a></div>
+# 单进程逐帧 pipe 给 ffmpeg，音频与画面一次混流，不落盘 PNG 序列
+# 产物：out/recap_1225.mp4 / recap_1225_cover.png / recap_1225_spec.json
+# 竖版 3403 帧，本机约 7 分钟</pre>
+<div class="small">时间轴与 VI 规格在 <code>out/recap_1225_spec.json</code>（13 段起止、句文、主题与色板、39 个卡点来源）。<a href="../script-v2/">← 写稿工程对照页</a></div>
 </main></body></html>
